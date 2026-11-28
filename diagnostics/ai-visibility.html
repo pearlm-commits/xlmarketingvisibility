@@ -950,6 +950,56 @@
     .footer-address a { color: var(--muted); text-decoration: none; }
     .footer-address a:hover { color: var(--forest); }
 
+    /* ── Website scan card ────────────────────────────────────── */
+    .scan-card { margin: 8px 0 0; }
+    .scan-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(24px, 4vw, 30px); font-weight: 500;
+      color: var(--forest); line-height: 1.2; margin: 6px 0 10px;
+    }
+    .scan-sub { font-size: 15px; line-height: 1.6; color: var(--muted); margin-bottom: 18px; }
+    .scan-form { display: flex; gap: 10px; flex-wrap: wrap; }
+    .scan-form input { flex: 1 1 240px; font-size: 16px; padding: 13px 16px; }
+    .scan-form .btn { flex: 0 0 auto; justify-content: center; }
+    .scan-status { font-size: 14px; color: var(--muted); margin-top: 12px; min-height: 1.4em; }
+    .scan-status.error { color: var(--ember-dark); }
+    .scan-note { font-size: 12px; color: var(--muted); margin-top: 14px; line-height: 1.5; }
+    .scan-result { margin-top: 22px; }
+    .scan-score {
+      background: var(--forest); border-top: 4px solid var(--lemon);
+      padding: 24px; display: flex; align-items: center; gap: 22px; flex-wrap: wrap;
+    }
+    .scan-score .ss-num {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 64px; line-height: 1; color: var(--lemon); font-weight: 500;
+    }
+    .scan-score .ss-num span { font-size: 22px; color: var(--mustard-lt); margin-left: 4px; }
+    .scan-score .ss-band { font-size: 18px; font-weight: 600; color: var(--ivory); margin-bottom: 6px; }
+    .scan-score .ss-line { font-size: 14px; line-height: 1.5; color: var(--ivory); opacity: 0.9; }
+    .scan-partial {
+      margin-top: 12px; padding: 12px 14px; font-size: 13px; line-height: 1.5;
+      background: var(--mustard-lt); color: var(--ink);
+    }
+    .scan-list { list-style: none; margin: 16px 0 0; padding: 0; }
+    .scan-list li {
+      display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: start;
+      padding: 12px 0; border-bottom: 0.5px solid var(--border-mid);
+    }
+    .scan-list .sl-icon {
+      width: 22px; height: 22px; border-radius: 50%; font-size: 13px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; margin-top: 1px;
+    }
+    .scan-list .pass .sl-icon { background: var(--sage); color: var(--forest); }
+    .scan-list .warn .sl-icon { background: var(--lemon); color: var(--ink); }
+    .scan-list .fail .sl-icon { background: #F3D3CC; color: var(--ember-dark); }
+    .scan-list .sl-label { font-size: 14px; font-weight: 600; color: var(--forest); }
+    .scan-list .sl-detail { font-size: 13px; line-height: 1.5; color: var(--muted); margin-top: 2px; }
+    .scan-list .sl-pts { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); white-space: nowrap; padding-top: 3px; }
+    .scan-next { margin-top: 20px; text-align: center; }
+    .scan-next p { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+    @media (max-width: 600px) { .scan-form .btn { width: 100%; } }
+    @media print { .scan-card { display: none !important; } }
+
     /* ── Intro lever overview ─────────────────────────────────── */
     .lever-overview {
       display: grid;
@@ -1675,6 +1725,20 @@
             <div class="hs-label">Of cited brand mentions in AI search come from third-party domains<span class="hs-src">(AirOps, 2025)</span></div>
           </div>
         </div>
+      </div>
+
+      <div class="card scan-card" id="site-scan">
+        <div class="section-label">Free website check &middot; about 10 seconds</div>
+        <h3 class="scan-title">Start with a quick scan of your website</h3>
+        <p class="scan-sub">We check the technical signals AI tools look for, like whether they are allowed in, whether your pages say clearly who you are, and whether your text can be read. You get a score out of 100 and a short list of what to fix.</p>
+        <form class="scan-form" id="scan-form" onsubmit="runSiteScan(event)" novalidate>
+          <label class="visually-hidden" for="scan-url">Your website address</label>
+          <input id="scan-url" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="yourcompany.com" maxlength="253" />
+          <button class="btn btn-primary" id="scan-btn" type="submit">Scan my site &rarr;</button>
+        </form>
+        <p class="scan-status" id="scan-status" role="status" aria-live="polite"></p>
+        <div class="scan-result" id="scan-result" hidden></div>
+        <p class="scan-note">This scan checks technical signals only. It does not tell you whether ChatGPT, Gemini or Perplexity currently mention you. The questions below cover the human side the scan cannot see. We do not store the address you enter.</p>
       </div>
 
       <p style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:28px 0 10px;text-align:center">Six levers: tap any to preview the questions</p>
@@ -3222,6 +3286,131 @@
       state = { current: 0, answers: {}, client: {}, mode };
       XLDiag.clear(progressKey());
       showScreen(mode === 'visibility' ? 'intro' : 'intro-readiness');
+    }
+
+    /* ================================================================
+      WEBSITE SCAN (calls /.netlify/functions/scan; see netlify/functions/scan.mjs)
+      Renders with textContent only: nothing from the server is parsed as HTML.
+    ================================================================ */
+    function runSiteScan(e) {
+      if (e) e.preventDefault();
+      const input  = document.getElementById('scan-url');
+      const btn    = document.getElementById('scan-btn');
+      const status = document.getElementById('scan-status');
+      const result = document.getElementById('scan-result');
+      const url = input.value.trim();
+
+      status.classList.remove('error');
+      if (!url) {
+        status.textContent = 'Enter your website address, for example yourcompany.com';
+        status.classList.add('error');
+        input.focus();
+        return;
+      }
+
+      btn.disabled = true;
+      result.hidden = true;
+      result.textContent = '';
+      status.textContent = 'Scanning your site. This takes about 10 seconds...';
+
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 20000);
+
+      fetch('/.netlify/functions/scan', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url }),
+        signal: ctrl.signal
+      })
+        .then(r => r.json().catch(() => ({ ok: false, message: 'Something went wrong. Please try again.' })))
+        .then(data => {
+          if (!data || !data.ok) {
+            status.textContent = (data && data.message) || 'We could not scan that site. You can still take the questions below.';
+            status.classList.add('error');
+            return;
+          }
+          status.textContent = '';
+          renderScanResult(data, result);
+          try { if (window.XLDiag && XLDiag.track) XLDiag.track('site_scan', { score: data.score, partial: !!data.partial }); } catch (_) {}
+        })
+        .catch(() => {
+          status.textContent = 'The scan did not finish. Check your connection and try again, or carry on with the questions below.';
+          status.classList.add('error');
+        })
+        .finally(() => { clearTimeout(timer); btn.disabled = false; });
+    }
+
+    function renderScanResult(data, root) {
+      const el = (tag, cls, text) => {
+        const n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text != null) n.textContent = text;
+        return n;
+      };
+      const score = Math.max(0, Math.min(100, Math.round(Number(data.score) || 0)));
+      const band = score >= 70 ? 'Well set up for AI tools'
+                 : score >= 40 ? 'Partly ready for AI tools'
+                 : 'Hard for AI tools to read';
+
+      const checks = Array.isArray(data.checks) ? data.checks : [];
+      const wins = checks
+        .filter(c => c.status !== 'pass')
+        .sort((a, b) => (b.max - b.points) - (a.max - a.points))
+        .slice(0, 2)
+        .map(c => c.label);
+      const line = wins.length
+        ? 'Biggest wins: ' + wins.join(' and ') + '.'
+        : 'Every technical signal we check is in place.';
+
+      const box = el('div', 'scan-score');
+      const num = el('div', 'ss-num', String(score));
+      num.appendChild(el('span', null, '/100'));
+      const txt = el('div');
+      txt.appendChild(el('div', 'ss-band', band));
+      txt.appendChild(el('div', 'ss-line', line));
+      box.appendChild(num);
+      box.appendChild(txt);
+      root.appendChild(box);
+
+      if (data.partial) {
+        root.appendChild(el('div', 'scan-partial',
+          'This site looks like it loads most of its content with JavaScript, which scanners cannot always read. The score may understate how it looks to a visitor.'));
+      }
+
+      const ul = el('ul', 'scan-list');
+      const icons = { pass: '\u2713', warn: '!', fail: '\u2715' };
+      const words = { pass: 'Passed', warn: 'Needs attention', fail: 'Missing' };
+      checks.forEach(c => {
+        const st = ['pass', 'warn', 'fail'].includes(c.status) ? c.status : 'fail';
+        const li = el('li', st);
+        const icon = el('span', 'sl-icon', icons[st]);
+        icon.setAttribute('role', 'img');
+        icon.setAttribute('aria-label', words[st]);
+        const body = el('div');
+        body.appendChild(el('div', 'sl-label', c.label));
+        body.appendChild(el('div', 'sl-detail', c.detail));
+        li.appendChild(icon);
+        li.appendChild(body);
+        li.appendChild(el('div', 'sl-pts', c.points + '/' + c.max));
+        ul.appendChild(li);
+      });
+      root.appendChild(ul);
+
+      const next = el('div', 'scan-next');
+      next.appendChild(el('p', null, 'The scan covers your technical set-up. The 12 questions cover the human side: clarity, positioning, reviews and measurement.'));
+      const go = el('button', 'btn btn-gold', 'Now take the 12-question assessment \u2192');
+      go.type = 'button';
+      go.addEventListener('click', () => {
+        const form = document.getElementById('intake-form');
+        if (form) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const start = document.getElementById('start-btn');
+        if (start) setTimeout(() => start.focus({ preventScroll: true }), 400);
+      });
+      next.appendChild(go);
+      root.appendChild(next);
+
+      root.hidden = false;
+      root.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     /* ================================================================
