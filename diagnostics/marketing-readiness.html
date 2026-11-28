@@ -277,28 +277,48 @@
     .hero-stats {
       display: flex;
       justify-content: center;
-      gap: 40px;
+      gap: 16px;
       margin-bottom: 40px;
       flex-wrap: wrap;
+      text-align: left;
     }
+    .hero-stats .divider { display: none; }
 
     .hero-stat {
-      text-align: center;
+      flex: 1 1 220px;
+      max-width: 300px;
+      background: var(--forest);
+      border-top: 4px solid var(--lemon);
+      padding: 26px 24px 22px;
     }
 
     .hero-stat .hs-num {
-      font-family: 'Inter', sans-serif;
-      font-size: 28px;
-      font-weight: 700;
-      color: var(--forest);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(44px, 6vw, 56px);
+      font-weight: 500;
+      color: var(--lemon);
       line-height: 1;
+      letter-spacing: -0.02em;
     }
 
-    .hero-stat .hs-label { font-family: 'IBM Plex Mono', monospace;
+    .hero-stat .hs-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--ivory);
+      margin-top: 12px;
+      font-weight: 400;
+    }
+
+    .hero-stat .hs-src {
+      display: block;
+      margin-top: 14px;
+      font-family: 'IBM Plex Mono', monospace;
       font-size: 11px;
-      color: var(--muted);
-      margin-top: 4px;
-      font-weight: 300;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mustard-lt);
+      font-weight: 500;
     }
 
     .divider {
@@ -1621,17 +1641,17 @@
         <div class="hero-stats">
           <div class="hero-stat">
             <div class="hs-num">12.1%</div>
-            <div class="hs-label">Of Ahrefs’ sign-ups came from AI assistants, which drove 0.5% of its visits (30 days)<br/><span style="font-size:10px">(Ahrefs, June 2025)</span></div>
+            <div class="hs-label">Of Ahrefs’ sign-ups came from AI assistants, which drove 0.5% of its visits (30 days)<span class="hs-src">(Ahrefs, June 2025)</span></div>
           </div>
           <div class="divider"></div>
           <div class="hero-stat">
             <div class="hs-num">58%</div>
-            <div class="hs-label">Growth in AI Overview presence across tracked queries<br/><span style="font-size:10px">(BrightEdge)</span></div>
+            <div class="hs-label">Growth in AI Overview presence across tracked queries<span class="hs-src">(BrightEdge)</span></div>
           </div>
           <div class="divider"></div>
           <div class="hero-stat">
             <div class="hs-num">85%</div>
-            <div class="hs-label">Of cited brand mentions in AI search come from third-party domains<br/><span style="font-size:10px">(AirOps, 2025)</span></div>
+            <div class="hs-label">Of cited brand mentions in AI search come from third-party domains<span class="hs-src">(AirOps, 2025)</span></div>
           </div>
         </div>
       </div>
