@@ -83,6 +83,9 @@
     if (el.closest('.sticky-cta')) return 'sticky_bar';
     if (el.closest('footer')) return 'footer';
     if (el.closest('nav, .site-nav')) return 'navigation';
+    if (el.closest('.announce')) return 'announcement_bar';
+    if (el.closest('.wts-grid')) return 'home_routes';
+    if (el.closest('#content-studio')) return 'content_studio';
     if (el.closest('.hero')) return 'hero';
     return 'page';
   }

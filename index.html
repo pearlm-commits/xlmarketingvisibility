@@ -86,30 +86,29 @@
 
     /* ── Homepage website scan ─────────────────────────────────── */
     .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-    .scan-band { background: var(--forest); border-top: 4px solid var(--lemon); padding: 36px 32px; }
-    .scan-band .section-label { color: var(--lemon); }
-    .section .scan-band h2 { color: var(--ivory); margin: 6px 0 12px; }
-    .scan-band .scan-sub { font-size: 16px; line-height: 1.6; color: var(--ivory); opacity: 0.92; max-width: 640px; margin: 0 auto 22px; text-align: center; }
+    .scan-band { background: var(--white); border: 1px solid var(--border-mid); border-top: 4px solid var(--lemon); padding: 36px 32px; scroll-margin-top: 150px; }
+    .section .scan-band h2 { color: var(--forest); margin: 6px 0 12px; }
+    .scan-band .scan-sub { font-size: 16px; line-height: 1.6; color: var(--muted); max-width: 640px; margin: 0 auto 22px; text-align: center; }
     .scan-form { display: flex; gap: 10px; flex-wrap: wrap; max-width: 640px; margin: 0 auto; }
     .scan-form input {
       flex: 1 1 260px; font-family: 'Inter', sans-serif; font-size: 16px; color: var(--forest);
-      background: var(--white); border: 2px solid transparent; border-radius: var(--radius);
+      background: var(--white); border: 1px solid var(--border-mid); border-radius: var(--radius);
       padding: 14px 16px; outline: none; width: 100%;
     }
-    .scan-form input:focus { border-color: var(--lemon); }
+    .scan-form input:focus { border-color: var(--forest); box-shadow: 0 0 0 3px var(--lemon); }
     .scan-form input::placeholder { color: var(--muted-light); }
     .scan-form .btn { flex: 0 0 auto; justify-content: center; background: var(--lemon); color: var(--ink); }
     .scan-form .btn:hover { background: var(--lemon-dk); }
     .scan-form .btn:disabled { opacity: 0.6; cursor: wait; }
-    .scan-status { font-size: 14px; color: var(--ivory); margin-top: 12px; min-height: 1.4em; text-align: center; }
-    .scan-status.error { color: var(--lemon); font-weight: 600; }
-    .scan-note { font-size: 12px; line-height: 1.5; color: var(--ivory); opacity: 0.8; margin: 14px auto 0; max-width: 640px; text-align: center; }
-    .scan-result { margin-top: 22px; background: var(--paper); padding: 24px; }
-    .scan-score { background: var(--forest); border-top: 4px solid var(--lemon); padding: 22px; display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
-    .scan-score .ss-num { font-family: 'Playfair Display', Georgia, serif; font-size: 60px; line-height: 1; color: var(--lemon); font-weight: 500; }
-    .scan-score .ss-num span { font-size: 20px; color: var(--mustard-lt); margin-left: 4px; }
-    .scan-score .ss-band { font-size: 18px; font-weight: 600; color: var(--ivory); margin-bottom: 6px; }
-    .scan-score .ss-line { font-size: 14px; line-height: 1.5; color: var(--ivory); opacity: 0.9; }
+    .scan-status { font-size: 14px; color: var(--muted); margin-top: 12px; min-height: 1.4em; text-align: center; }
+    .scan-status.error { color: var(--ember-dark); font-weight: 600; }
+    .scan-note { font-size: 12px; line-height: 1.5; color: var(--muted); margin: 14px auto 0; max-width: 640px; text-align: center; }
+    .scan-result { margin-top: 22px; }
+    .scan-score { background: var(--grey); border-top: 4px solid var(--lemon); padding: 22px; display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+    .scan-score .ss-num { font-family: 'Playfair Display', Georgia, serif; font-size: 60px; line-height: 1; color: var(--forest); font-weight: 500; }
+    .scan-score .ss-num span { font-size: 20px; color: var(--muted); margin-left: 4px; }
+    .scan-score .ss-band { font-size: 18px; font-weight: 600; color: var(--forest); margin-bottom: 6px; }
+    .scan-score .ss-line { font-size: 14px; line-height: 1.5; color: var(--muted); }
     .scan-partial { margin-top: 12px; padding: 12px 14px; font-size: 13px; line-height: 1.5; background: var(--mustard-lt); color: var(--ink); }
     .scan-list { list-style: none; margin: 14px 0 0; padding: 0; }
     .scan-list li { display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: start; padding: 12px 0; border-bottom: 0.5px solid var(--border-mid); }
@@ -122,7 +121,35 @@
     .scan-list .sl-pts { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); white-space: nowrap; padding-top: 3px; }
     .scan-next { margin-top: 20px; text-align: center; }
     .scan-next p { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
-    @media (max-width: 600px) { .scan-band { padding: 28px 18px; } .scan-result { padding: 16px; } .scan-form .btn { width: 100%; } }
+    @media (max-width: 600px) { .scan-band { padding: 28px 18px; } .scan-form .btn { width: 100%; } }
+
+    /* ── Announcement bar (edit the message in the markup; see #announce) ── */
+    .announce { position: sticky; top: 0; z-index: 600; background: var(--lemon); color: var(--ink); border-bottom: 1px solid var(--lemon-dk); }
+    .announce[hidden] { display: none; }
+    .announce-inner { max-width: 1240px; margin: 0 auto; padding: 9px 52px 9px 24px; display: flex; gap: 8px 16px; align-items: center; justify-content: center; flex-wrap: wrap; text-align: center; font-size: 14px; line-height: 1.4; }
+    .announce-cta { display: inline-flex; background: var(--ink); color: var(--lemon); border-radius: 999px; padding: 6px 16px; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .announce-cta:hover { background: var(--forest); }
+    .announce a:focus-visible, .announce button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+    .announce-close { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: 0; font-size: 24px; line-height: 1; cursor: pointer; color: var(--ink); padding: 4px 10px; }
+    .announce-inner { position: relative; }
+    #where-to-start, #how-we-work { scroll-margin-top: 150px; }
+    @media (max-width: 600px) { .announce-more { display: none; } .announce-inner { padding: 7px 44px 7px 14px; font-size: 13px; } .announce-cta { padding: 5px 13px; } }
+
+    /* ── Hero additions ─────────────────────────────────────── */
+    .hero-link { font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 700; color: var(--forest); text-decoration: underline; text-decoration-color: var(--lemon-dk); text-decoration-thickness: 2px; text-underline-offset: 4px; align-self: center; }
+    .hero-link:hover { color: var(--mustard-dk); }
+    .hero-audience { font-size: 13px; color: var(--muted); margin-top: 18px; }
+
+    /* ── Where to start: three buyer routes ──────────────────── */
+    .wts-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+    .wts-card { background: var(--white); border: 1px solid var(--border-mid); border-top: 4px solid var(--lemon); padding: 22px 20px; display: flex; flex-direction: column; }
+    .wts-num { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mustard-dk); font-weight: 700; margin-bottom: 8px; }
+    .section .wts-card h3 { font-family: 'Inter', sans-serif; font-size: 17px; font-weight: 800; color: var(--forest); line-height: 1.3; margin-bottom: 10px; text-align: left; letter-spacing: 0; }
+    .wts-card p { font-size: 14px; line-height: 1.6; color: var(--ink); margin-bottom: 16px; }
+    .wts-card .btn { margin-top: auto; align-self: flex-start; font-size: 14px; padding: 11px 18px; white-space: normal; text-align: left; }
+    .wts-related { font-size: 13px; margin-top: 12px; }
+    .wts-related a { color: var(--forest); font-weight: 600; text-decoration: underline; text-decoration-color: var(--lemon-dk); text-underline-offset: 3px; }
+    @media (max-width: 760px) { .wts-grid { grid-template-columns: 1fr; } }
 
     /* ── Scroll reveal ────────────────────────────────────────── */
     .reveal { opacity: 0; transform: translateY(30px); transition: opacity 1.2s cubic-bezier(0.16,1,0.3,1), transform 1.2s cubic-bezier(0.16,1,0.3,1); }
@@ -142,7 +169,7 @@
       padding: 22px 0;
       border-bottom: 1px solid var(--border-mid);
       position: sticky;
-      top: 0;
+      top: var(--announce-h, 0px);
       z-index: 500;
       background: var(--white);
     }
@@ -1005,6 +1032,37 @@
 </head>
 
 <body>
+  <!-- Announcement bar. To change the campaign, edit the message and link below.
+       Optional: add data-end="2027-01-31" to hide it automatically after that date.
+       Visitors can dismiss it for their visit; it stays hidden if JavaScript is off. -->
+  <div class="announce" id="announce" role="region" aria-label="Announcement" hidden>
+    <div class="announce-inner">
+      <span><strong>Free AI website check</strong><span class="announce-more">: see how readable your site is to AI tools.</span></span>
+      <a class="announce-cta" href="#site-scan" data-scan-link>Scan my site &rarr;</a>
+      <button type="button" class="announce-close" id="announce-close" aria-label="Dismiss announcement">&times;</button>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var el = document.getElementById('announce');
+      if (!el) return;
+      var root = document.documentElement;
+      var off = false;
+      try { off = sessionStorage.getItem('xl-announce-off') === '1'; } catch (e) {}
+      var end = el.getAttribute('data-end');
+      if (end && Date.now() > Date.parse(end)) off = true;
+      el.hidden = off;
+      function setH() { root.style.setProperty('--announce-h', el.hidden ? '0px' : el.offsetHeight + 'px'); }
+      setH();
+      window.addEventListener('resize', setH);
+      window.addEventListener('load', setH);
+      document.getElementById('announce-close').addEventListener('click', function () {
+        el.hidden = true;
+        try { sessionStorage.setItem('xl-announce-off', '1'); } catch (e) {}
+        setH();
+      });
+    })();
+  </script>
   <div class="page-wrap">
 
     <!-- ── Navigation ─────────────────────────────────────────── -->
@@ -1037,17 +1095,14 @@
     <div class="hero">
       <div class="hero-banner-grid">
         <div class="hero-banner-text">
-          <a href="/services" class="hero-eyebrow" style="display:block;text-decoration:none;">Strategic Marketing and Growth Consultancy</a>
-          <h1>Brands that resonate with people are relevant, clear, consistent and visible.</h1>
-          <p class="hero-sub">Marketing is evolving rapidly. Search, social media and AI are changing how people discover and evaluate businesses. AI has brought greater speed and efficiency to content production, but more content does not necessarily create better marketing outcomes.</p>
-          <p class="hero-sub">Marketing leaders are under pressure to demonstrate results, strengthen visibility, manage increasingly complex campaigns and make their budgets work harder. Many already have strong ideas and capable teams. You need experienced partners who understand your challenges, build on the work you're doing and help them make meaningful progress.</p>
-          <p class="hero-sub">Our experience spans senior brand-side marketing, business development, brand strategy and creative execution. We understand the competing demands of commercial expectations, customer needs and marketing delivery because we've worked through them ourselves.</p>
-          <p class="hero-sub hero-sub-lead">We don't stop at recommendations.</p>
-          <p class="hero-sub">We bring strategic judgement and practical support to every consultation. We advise, enable and deliver, with each engagement shaped around our clients' priorities, capabilities and commercial objectives.</p>
+          <a href="/services" class="hero-eyebrow" style="display:block;text-decoration:none;">Strategic marketing and growth consultancy &middot; Dubai</a>
+          <h1>Making your business easier to find, understand and choose.</h1>
+          <p class="hero-sub">We help marketing leaders clarify what makes their business worth choosing and put it to work in content, campaigns and sales conversations. We can deliver a defined project or help your team work out what needs to change first.</p>
           <div class="hero-btn-row">
-            <a href="/diagnostics" class="btn btn-gold">Take the free diagnostic</a>
-            <a href="/contact" class="btn btn-ghost">Talk to us</a>
+            <a href="#where-to-start" class="btn btn-gold">See where to start &rarr;</a>
+            <a href="/contact" class="hero-link">Discuss your project &rarr;</a>
           </div>
+          <p class="hero-audience">Based in Dubai, working across the UAE, South Africa and wider MEA.</p>
         </div>
         <div class="hero-banner-photo">
           <div class="hero-photo-dots" aria-hidden="true"></div>
@@ -1057,103 +1112,31 @@
       </div>
     </div>
 
-    <!-- ── Free website scan ────────────────────────────────────── -->
-    <div class="section" style="border-top:none;padding:0 0 8px;">
-      <div class="scan-band" id="site-scan" hidden data-next-url="/diagnostics/ai-visibility#intake-form">
-        <div class="section-label">Free website check &middot; about 10 seconds</div>
-        <h2>How readable is your website to AI tools?</h2>
-        <p class="scan-sub">Enter your website address for a score out of 100 and a short list of what to fix. We check whether AI tools are allowed in, whether your pages say clearly who you are, and whether your text can be read.</p>
-        <form class="scan-form" id="scan-form" novalidate>
-          <label class="visually-hidden" for="scan-url">Your website address</label>
-          <input id="scan-url" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="yourcompany.com" maxlength="253" />
-          <button class="btn" id="scan-btn" type="submit">Scan my site &rarr;</button>
-        </form>
-        <p class="scan-status" id="scan-status" role="status" aria-live="polite"></p>
-        <div class="scan-result" id="scan-result" hidden></div>
-        <p class="scan-note">This scan checks technical signals only. It does not tell you whether ChatGPT, Gemini or Perplexity currently mention you. We do not store the address you enter.</p>
-      </div>
-    </div>
-
-    <!-- ── Canonical positioning statement ──────────────────────── -->
-    <div class="section reveal" style="padding:32px 0;border-top:0.5px solid var(--border);">
-      <p style="font-family:'Playfair Display',Georgia,serif;font-size:17px;line-height:1.75;color:var(--forest-mid);max-width:680px;">XL Marketing Services is a strategic marketing and growth consultancy based in Dubai. We work with founders, CEOs, CMOs and marketing leaders in technology, lifestyle and luxury, and health, wellness and biohacking across the UAE, South Africa and the wider MEA region.</p>
-      <p style="font-family:'Playfair Display',Georgia,serif;font-size:17px;line-height:1.75;color:var(--forest-mid);max-width:680px;margin-top:14px;">Our work begins with understanding the business tensions that need resolving, identifying what matters most and deciding where marketing can make a meaningful contribution. Our expertise spans <a href="/services/brand-positioning" style="color:inherit;text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px;">brand positioning</a>, <a href="/services/go-to-market-product-marketing" style="color:inherit;text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px;">go-to-market strategy</a>, <a href="/services/b2b-growth-abm" style="color:inherit;text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px;">B2B growth</a>, <a href="/services/marketing-sales-alignment" style="color:inherit;text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px;">marketing and sales alignment</a>, <a href="/services/ai-search-visibility" style="color:inherit;text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px;">AI search visibility</a> and <a href="/services/fractional-cmo" style="color:inherit;text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px;">senior marketing leadership</a>.</p>
-    </div>
-
-    <!-- ── Decision brief ────────────────────────────────────────── -->
-    <div class="section reveal" style="padding:44px 0;">
-      <div class="brief">
-        <p class="brief-title">Before the work begins</p>
-        <div class="brief-columns">
-          <div class="brief-row"><span class="brief-tag">The problem</span><span>The calendar is full, the team is busy, and the one decision that would change the numbers is still waiting.</span></div>
-          <div class="brief-row"><span class="brief-tag">What we look at</span><span>We look at what the market shows and what your buyers actually do, then find where both disagree with what the business believes.</span></div>
-          <div class="brief-row"><span class="brief-tag">The outcome</span><span>A decision you can defend with evidence, and marketing that builds on it rather than starting again each quarter.</span></div>
+    <!-- ── Where to start: three buyer routes ───────────────────── -->
+    <div class="section reveal" id="where-to-start">
+      <div class="section-label">Reasons to engage</div>
+      <h2>Where would you like to start?</h2>
+      <p class="lead center">Bring us a defined brief or a business problem you&rsquo;re still working through. We&rsquo;ll recommend the scope that fits. Each route can stand alone; we connect the work when the evidence points to a wider need.</p>
+      <div class="wts-grid">
+        <div class="wts-card">
+          <div class="wts-num">01 / Brief ready</div>
+          <h3>We have a brief and need it delivered</h3>
+          <p>Our direction is clear. We need someone to turn it into a service page, a founder article, a comparison guide or a sales deck.</p>
+          <a href="/working-with-us#content-studio" class="btn btn-ghost">Explore the Content Studio &rarr;</a>
         </div>
-        <a href="/decision-led-growth" class="brief-cta">See how this works in full <span class="brief-cta-arrow">&rarr;</span> Marketing Decision-Led Growth</a>
-      </div>
-    </div>
-
-    <!-- ── Cycle bridge ─────────────────────────────────────────── -->
-    <div style="padding:28px 0 0">
-      <p class="lead center">Brands tend to produce more campaigns and more assets than their growth actually requires. We work the other way. Understand what is really happening, decide what to cut so the work that remains carries more weight, design it for the market that matters, and learn from what happened — so each round starts further ahead than the last.</p>
-    </div>
-
-    <!-- ── Crosspoint state line ──────────────────────────────── -->
-    <div class="home-cross">
-      <a href="/decision-led-growth#understand">Understand</a><a href="/decision-led-growth#decide">Decide</a><a href="/decision-led-growth#design">Design</a><a href="/decision-led-growth#learn">Learn</a>
-    </div>
-
-    <!-- ── How we work: Advise / Enable / Deliver ─────────────────── -->
-    <div class="section reveal" id="how-we-work">
-      <div class="section-label">How we work</div>
-      <h2>We don't stop at recommendations.</h2>
-      <p class="lead center">We help clients make better marketing decisions and put them into practice through strategic advisory, practical workshops and done-for-you delivery. Our Sprints and Studio Partnerships bring the agreed work to life through SEO, AEO and GEO, content strategy, creative production and implementation.</p>
-      <p class="hwm-sub">Select the support your business needs. Every engagement begins with the decision and evidence, with a scope tailored to the work required.</p>
-      <ul class="hwm-list">
-        <li><a class="hwm-pill" href="/working-with-us#advise"><span class="hwm-name">Advise</span><span class="hwm-text">Strategic judgement and direction</span></a></li>
-        <li><a class="hwm-pill" href="/working-with-us#enable"><span class="hwm-name">Enable</span><span class="hwm-text">Workshops and team capability</span></a></li>
-        <li><a class="hwm-pill" href="/working-with-us#deliver"><span class="hwm-name">Deliver</span><span class="hwm-text">Agreed implementation through Sprints and Studio Partnerships</span></a></li>
-      </ul>
-      <p class="lead center">The result is marketing built on evidence, delivered with purpose and measured against the progress your business needs to make.</p>
-    </div>
-
-    <!-- ── Commercial evidence ──────────────────────────────────── -->
-    <div class="home-evidence-wrap">
-      <p class="home-ev-label">Commercial evidence</p>
-      <div class="home-ev-grid">
-        <div class="home-ev-item">
-          <p class="home-ev-num">30%</p>
-          <div class="home-ev-accent"></div>
-          <p class="home-ev-body">Contribution to year-on-year gross-profit growth in marketing-generated pipeline at Vodacom Business Africa.</p>
-          <p class="home-ev-italic">Marketing held to a revenue number, and meeting it.</p>
+        <div class="wts-card">
+          <div class="wts-num">02 / Not being found</div>
+          <h3>Buyers don&rsquo;t find us or understand our offer</h3>
+          <p>Start with the evidence. We&rsquo;ll look at where buyers look, how your offer is described and what&rsquo;s missing. If the message is unclear, we can sharpen it. If the message is sound, we can go straight to the content or visibility gap.</p>
+          <a href="/services/ai-search-visibility" class="btn btn-ghost">Explore AI search visibility &rarr;</a>
         </div>
-        <div class="home-ev-item">
-          <p class="home-ev-num">54</p>
-          <div class="home-ev-accent"></div>
-          <p class="home-ev-body">African markets run under a single B2B marketing remit.</p>
-          <p class="home-ev-italic">One position, adapted market by market without losing itself.</p>
+        <div class="wts-card">
+          <div class="wts-num">03 / Better conversations</div>
+          <h3>We need better conversations with the right accounts</h3>
+          <p>Give buyers the evidence they need to move forward and give sales the material to support the conversation. If qualification or handover is the issue, we can align sales and marketing. If the challenge is reaching specific accounts, we can scope account-based marketing or business development.</p>
+          <a href="/services/b2b-growth-abm" class="btn btn-ghost">Explore B2B growth &rarr;</a>
+          <p class="wts-related">Related: <a href="/services/marketing-sales-alignment">Marketing and sales alignment</a></p>
         </div>
-        <div class="home-ev-item">
-          <p class="home-ev-num">100+</p>
-          <div class="home-ev-accent"></div>
-          <p class="home-ev-body">Partners recruited into the network of Xplora Luxe, our concierge business, built from nothing across the UAE and Africa.</p>
-          <p class="home-ev-italic">Partner networks built from the first conversation onwards.</p>
-        </div>
-        <div class="home-ev-item">
-          <p class="home-ev-num">Top 33</p>
-          <div class="home-ev-accent"></div>
-          <p class="home-ev-body">Of approximately 500 entries to Eureka GCC's 12-week investor-pitch and business-management incubator.</p>
-          <p class="home-ev-italic">A young business positioned so that investors and customers both understood it.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- ── Governing belief ──────────────────────────────────────── -->
-    <div class="section reveal">
-      <div class="pullquote-block">
-        <div class="pq-label">Our governing belief</div>
-        <p class="pq-lead">People seek progress. Businesses seek growth. Marketing creates value when it connects the two.</p>
-        <p class="pq-support">People are already trying to solve problems, make better decisions and move their lives or organisations forward. A brand earns a role by helping them achieve that progress — and earns sustainable growth by creating value people can recognise, trust and experience.</p>
       </div>
     </div>
 
@@ -1208,46 +1191,42 @@
       </div>
     </div>
 
-    <!-- ── Problem recognition ──────────────────────────────────── -->
-    <div class="section reveal">
-      <div class="section-label">Problem recognition</div>
-      <h2>The Execution Trap: Action Without Evidence</h2>
-      <p class="lead center">Marketing problems rarely begin with a shortage of content, campaigns or ideas. They start much earlier: with incomplete market intelligence, blurred positioning and untested assumptions about your buyers.</p>
-      <p class="lead center">The result is a familiar, frustrating cycle:</p>
-      <ul class="lead-list">
-        <li>Teams stay busy and channels multiply.</li>
-        <li>Budgets are drained on execution.</li>
-        <li>Leadership is left guessing what is actually creating demand and how marketing budget should be invested.</li>
+    <!-- ── How we work: Advise / Enable / Deliver ─────────────────── -->
+    <div class="section reveal" id="how-we-work">
+      <div class="section-label">How we work</div>
+      <h2>We don't stop at recommendations.</h2>
+      <p class="lead center">We help clients make better marketing decisions and put them into practice through strategic advisory, practical workshops and done-for-you delivery. Our Sprints and Studio Partnerships bring the agreed work to life through SEO, AEO and GEO, content strategy, creative production and implementation.</p>
+      <p class="hwm-sub">Select the support your business needs. Every engagement begins with the decision and evidence, with a scope tailored to the work required.</p>
+      <ul class="hwm-list">
+        <li><a class="hwm-pill" href="/working-with-us#advise"><span class="hwm-name">Advise</span><span class="hwm-text">Strategic judgement and direction</span></a></li>
+        <li><a class="hwm-pill" href="/working-with-us#enable"><span class="hwm-name">Enable</span><span class="hwm-text">Workshops and team capability</span></a></li>
+        <li><a class="hwm-pill" href="/working-with-us#content-studio"><span class="hwm-name">Deliver</span><span class="hwm-text">Agreed implementation through Sprints and Studio Partnerships</span></a></li>
       </ul>
-      <p class="lead center">Stop adding more activity to a cracked foundation. XL resolves the strategic uncertainty first — so when you execute, you do it with evidence that backs you and results you can measure.</p>
-    </div>
-
-    <!-- ── Transformation ───────────────────────────────────────── -->
-    <div class="section reveal">
-      <div class="section-label">The shift</div>
-      <h2>From Activity to Impact: The Decision-Led Growth Shift</h2>
-      <div class="transform-grid">
-        <div class="transform-col before">
-          <div class="tc-label">Before</div>
-          <ul>
-            <li><strong>Fragmented data and assumptions</strong> about your buyers.</li>
-            <li><strong>Generic positioning</strong> that blends in with competitors.</li>
-            <li><strong>Teams pulling in different directions</strong>, executing competing priorities.</li>
-            <li>Random acts of marketing and <strong>disconnected content</strong>.</li>
-            <li>Marketing measured by busywork and <strong>vanity metrics</strong>.</li>
-            <li><strong>Pressure to execute</strong> before the actual problem is defined.</li>
-          </ul>
+      <p class="lead center">The result is marketing built on evidence, delivered with purpose and measured against the progress your business needs to make.</p>
+          <div class="dlg-block" style="margin-top:44px;">
+        <div class="section-label">The method behind the work</div>
+        <h3 style="font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:clamp(26px,3.6vw,32px);color:var(--forest);text-align:center;line-height:1.25;margin-bottom:16px;">Marketing Decision-Led Growth</h3>
+        <p class="lead center">Marketing problems rarely begin with a shortage of content, campaigns or ideas. They start earlier, with incomplete market intelligence, blurred positioning and untested assumptions about buyers. We establish the evidence first, agree the decision that matters most, then design the work to act on it, deciding what to let go of so what remains carries more weight.</p>
+        <div class="home-cross" style="margin-top:20px;">
+          <a href="/decision-led-growth#understand">Understand</a><a href="/decision-led-growth#decide">Decide</a><a href="/decision-led-growth#design">Design</a><a href="/decision-led-growth#learn">Learn</a>
         </div>
-        <div class="transform-col after">
-          <div class="tc-label">After</div>
-          <ul>
-            <li>A single, <strong>evidence-backed view</strong> of the real market opportunity.</li>
-            <li>A sharp, <strong>defensible reason</strong> for buyers to choose you.</li>
-            <li><strong>Agreement</strong> on a core strategy and <strong>clear decision criteria</strong>.</li>
-            <li>An intentional, <strong>connected go-to-market system</strong>.</li>
-            <li>Marketing measured by pipeline, demand and <strong>commercial growth</strong>.</li>
-            <li>A practical roadmap built to <strong>solve the right problem</strong>.</li>
-          </ul>
+        <div style="margin-top:28px;">
+      <div class="brief">
+        <p class="brief-title">Before the work begins</p>
+        <div class="brief-columns">
+          <div class="brief-row"><span class="brief-tag">The problem</span><span>The calendar is full, the team is busy, and the one decision that would change the numbers is still waiting.</span></div>
+          <div class="brief-row"><span class="brief-tag">What we look at</span><span>We look at what the market shows and what your buyers actually do, then find where both disagree with what the business believes.</span></div>
+          <div class="brief-row"><span class="brief-tag">The outcome</span><span>A decision you can defend with evidence, and marketing that builds on it rather than starting again each quarter.</span></div>
+        </div>
+        <a href="/decision-led-growth" class="brief-cta">See how this works in full <span class="brief-cta-arrow">&rarr;</span> Marketing Decision-Led Growth</a>
+      </div>
+        </div>
+        <div class="pullquote-block" style="margin-top:28px;">
+          <div class="pq-label">Governing principle</div>
+          <p>You can't make better decisions than the information you start with. The clearer your facts, the better your choices.</p>
+        </div>
+        <div style="text-align:center; margin-top:24px">
+          <a href="/decision-led-growth" class="btn btn-ghost">Explore Marketing Decision-Led Growth</a>
         </div>
       </div>
     </div>
@@ -1304,31 +1283,66 @@
       </div>
     </div>
 
-    <!-- ── Method ───────────────────────────────────────────────── -->
-    <div class="section reveal">
-      <div class="section-label">Method</div>
-      <h2>Marketing Decision-Led Growth begins with what needs to change</h2>
-      <p class="lead center">Every XL engagement starts with one question:</p>
-      <div class="method-question">
-        <p>What needs to change for people and the business to move forward?</p>
-      </div>
-      <p class="lead center" style="margin-top:22px">We connect market evidence, human understanding, organisational reality and commercial ambition to identify the decision that matters most.</p>
-      <p class="lead center" style="margin-top:18px">The <a href="/decision-led-growth" style="color:inherit;text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px;">XL Crosspoint</a> helps us find where the progress people are seeking can meet a credible opportunity for the business to create value. From there, we design the brand, experience, communications and commercial activity that decision requires — and measure what should change next.</p>
-      <p class="lead center" style="margin-top:18px">In practice, that means deciding what to let go of — the campaigns and assets that add noise without adding impact — so what's left is sharper and easier to act on.</p>
-      <div class="method-tagline">Understand <span>&rarr;</span> Decide <span>&rarr;</span> Design <span>&rarr;</span> Learn</div>
-      <div style="text-align:center; margin-top:24px">
-        <a href="/decision-led-growth" class="btn btn-ghost">Explore Marketing Decision-Led Growth</a>
+    <!-- ── Free website scan ────────────────────────────────────── -->
+    <div class="section reveal" style="padding:48px 0;">
+      <div class="scan-band" id="site-scan" hidden data-next-url="/diagnostics/ai-visibility#intake-form">
+        <div class="section-label">Free website check &middot; about 10 seconds</div>
+        <h2>How readable is your website to AI tools?</h2>
+        <p class="scan-sub">Enter your website address for a score out of 100 and a short list of what to fix. We check whether AI tools are allowed in, whether your pages say clearly who you are, and whether your text can be read.</p>
+        <form class="scan-form" id="scan-form" novalidate>
+          <label class="visually-hidden" for="scan-url">Your website address</label>
+          <input id="scan-url" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="yourcompany.com" maxlength="253" />
+          <button class="btn" id="scan-btn" type="submit">Scan my site &rarr;</button>
+        </form>
+        <p class="scan-status" id="scan-status" role="status" aria-live="polite"></p>
+        <div class="scan-result" id="scan-result" hidden></div>
+        <p class="scan-note">This scan checks technical signals only. It does not tell you whether ChatGPT, Gemini or Perplexity currently mention you. We do not store the address you enter.</p>
       </div>
     </div>
 
-    <!-- ── Governing principle ──────────────────────────────────── -->
+    <!-- ── Canonical positioning statement ──────────────────────── -->
+    <div class="section reveal" style="padding:32px 0;border-top:0.5px solid var(--border);">
+      <p style="font-family:'Playfair Display',Georgia,serif;font-size:17px;line-height:1.75;color:var(--forest-mid);max-width:680px;">XL Marketing Services is a strategic marketing and growth consultancy based in Dubai. We work with founders, CEOs, CMOs and marketing leaders in technology, lifestyle and luxury, and health, wellness and biohacking across the UAE, South Africa and the wider MEA region.</p>
+      <p style="font-family:'Playfair Display',Georgia,serif;font-size:17px;line-height:1.75;color:var(--forest-mid);max-width:680px;margin-top:14px;">Our work begins with understanding the business tensions that need resolving, identifying what matters most and deciding where marketing can make a meaningful contribution. Our expertise spans <a href="/services/brand-positioning" style="color:inherit;text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px;">brand positioning</a>, <a href="/services/go-to-market-product-marketing" style="color:inherit;text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px;">go-to-market strategy</a>, <a href="/services/b2b-growth-abm" style="color:inherit;text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px;">B2B growth</a>, <a href="/services/marketing-sales-alignment" style="color:inherit;text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px;">marketing and sales alignment</a>, <a href="/services/ai-search-visibility" style="color:inherit;text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px;">AI search visibility</a> and <a href="/services/fractional-cmo" style="color:inherit;text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px;">senior marketing leadership</a>.</p>
+    </div>
+
+    <!-- ── Commercial evidence ──────────────────────────────────── -->
+    <div class="home-evidence-wrap">
+      <p class="home-ev-label">Commercial evidence</p>
+      <div class="home-ev-grid">
+        <div class="home-ev-item">
+          <p class="home-ev-num">30%</p>
+          <div class="home-ev-accent"></div>
+          <p class="home-ev-body">Contribution to year-on-year gross-profit growth in marketing-generated pipeline at Vodacom Business Africa.</p>
+          <p class="home-ev-italic">Marketing held to a revenue number, and meeting it.</p>
+        </div>
+        <div class="home-ev-item">
+          <p class="home-ev-num">54</p>
+          <div class="home-ev-accent"></div>
+          <p class="home-ev-body">African markets run under a single B2B marketing remit.</p>
+          <p class="home-ev-italic">One position, adapted market by market without losing itself.</p>
+        </div>
+        <div class="home-ev-item">
+          <p class="home-ev-num">100+</p>
+          <div class="home-ev-accent"></div>
+          <p class="home-ev-body">Partners recruited into the network of Xplora Luxe, our concierge business, built from nothing across the UAE and Africa.</p>
+          <p class="home-ev-italic">Partner networks built from the first conversation onwards.</p>
+        </div>
+        <div class="home-ev-item">
+          <p class="home-ev-num">Top 33</p>
+          <div class="home-ev-accent"></div>
+          <p class="home-ev-body">Of approximately 500 entries to Eureka GCC's 12-week investor-pitch and business-management incubator.</p>
+          <p class="home-ev-italic">A young business positioned so that investors and customers both understood it.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Governing belief ──────────────────────────────────────── -->
     <div class="section reveal">
       <div class="pullquote-block">
-        <div class="pq-label">Governing principle</div>
-        <p>You can't make better decisions than the information you start with. The clearer your facts, the better your choices.</p>
-      </div>
-      <div style="text-align:center; margin-top:20px">
-        <a href="/decision-led-growth" class="btn btn-ghost">See how Marketing Decision-Led Growth works</a>
+        <div class="pq-label">Our governing belief</div>
+        <p class="pq-lead">People seek progress. Businesses seek growth. Marketing creates value when it connects the two.</p>
+        <p class="pq-support">People are already trying to solve problems, make better decisions and move their lives or organisations forward. A brand earns a role by helping them achieve that progress — and earns sustainable growth by creating value people can recognise, trust and experience.</p>
       </div>
     </div>
 
