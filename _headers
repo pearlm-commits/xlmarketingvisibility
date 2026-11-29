@@ -10,3 +10,7 @@
   Cache-Control: public, max-age=3600
 /diagnostics/*.js
   Cache-Control: public, max-age=3600
+
+# Maintenance scripts: published with the site but kept out of search.
+/tools/*
+  X-Robots-Tag: noindex
