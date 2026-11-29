@@ -19,6 +19,16 @@
 
   root.hidden = false;
 
+  /* Any link marked data-scan-link (e.g. the announcement bar) scrolls to the
+     scanner and puts the cursor in the address box. */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-scan-link]'), function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(function () { input.focus({ preventScroll: true }); }, 600);
+    });
+  });
+
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
