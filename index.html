@@ -151,6 +151,14 @@
     .wts-related a { color: var(--forest); font-weight: 600; text-decoration: underline; text-decoration-color: var(--lemon-dk); text-underline-offset: 3px; }
     @media (max-width: 760px) { .wts-grid { grid-template-columns: 1fr; } }
 
+    /* ── Common questions ───────────────────────────────────── */
+    .faq-list { margin-top: 24px; }
+    .faq-item { border-top: 0.5px solid var(--border-mid); padding: 20px 0; }
+    .faq-item:last-child { border-bottom: 0.5px solid var(--border-mid); }
+    .section .faq-item h3 { font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 700; color: var(--forest); margin-bottom: 8px; line-height: 1.4; text-align: left; }
+    .faq-item p { font-family: 'Playfair Display', Georgia, serif; font-size: 16px; line-height: 1.7; color: var(--ink); }
+    .faq-item a { color: var(--forest); text-decoration: underline; text-decoration-color: var(--lemon-dk); text-underline-offset: 3px; }
+
     /* ── Scroll reveal ────────────────────────────────────────── */
     .reveal { opacity: 0; transform: translateY(30px); transition: opacity 1.2s cubic-bezier(0.16,1,0.3,1), transform 1.2s cubic-bezier(0.16,1,0.3,1); }
     .reveal.is-visible { opacity: 1; transform: translateY(0); }
@@ -910,10 +918,11 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": ["Organization", "ProfessionalService"],
     "@id": "https://xluxemarketing.com/#organization",
     "name": "XL Marketing Services",
     "alternateName": "XL",
+    "knowsAbout": ["Brand positioning", "Go-to-market strategy", "B2B growth and account-based marketing", "Marketing and sales alignment", "AI search visibility", "Fractional CMO and senior marketing leadership"],
     "url": "https://xluxemarketing.com/",
     "description": "XL Marketing Services is a strategic marketing and growth consultancy based in Dubai. We work with founders, CEOs, CMOs and marketing leaders in technology, lifestyle and luxury, and health, wellness and biohacking across the UAE, South Africa and the wider MEA region. Our work begins with understanding the business tensions that need resolving, identifying what matters most and deciding where marketing can make a meaningful contribution. Our expertise spans brand positioning, go-to-market strategy, B2B growth, marketing and sales alignment, AI search visibility and senior marketing leadership.",
     "logo": "https://xluxemarketing.com/images/xl-mark-forest.png",
@@ -961,6 +970,55 @@
     "duration": "PT30S",
     "publisher": { "@id": "https://xluxemarketing.com/#organization" }
   }
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://xluxemarketing.com/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does XL Marketing Services do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "XL is a strategic marketing and growth consultancy based in Dubai. We help marketing leaders clarify what makes their business worth choosing and put it to work in content, campaigns and sales conversations, through strategic advice, practical workshops and done-for-you delivery."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who does XL work with?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Founders, CEOs, CMOs and marketing leaders in technology, lifestyle and luxury, and health, wellness and biohacking, across the UAE, South Africa and the wider MEA region."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where should we start?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the problem. If you have a defined brief, start with the Content Studio. If buyers don't find you or understand your offer, start with AI search visibility. If you need better conversations with the right accounts, start with B2B growth. If you're not sure, the free diagnostic helps you decide."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the Content Studio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Content Studio is how you commission delivery. We research, write and develop content that helps buyers understand your offer and decide what to do next, and we agree exactly what we'll deliver and where it needs to be used."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the free website check measure?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It checks technical signals: whether AI crawlers are allowed in, whether you have an llms.txt file and structured data, whether your title, description and main heading are clear, whether a sitemap exists and whether your text can be read without JavaScript. It does not show whether ChatGPT, Gemini or Perplexity currently mention your business."
+      }
+    }
+  ]
+}
   </script>
   <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
   <!-- Header: a slim bar with a Menu button below 1280px, one slim row of links at 1280px and wider; the menu needs JavaScript, the one-row layout does not. -->
@@ -1450,6 +1508,34 @@
       </div>
       <div style="text-align:center; margin-top:20px">
         <a href="/journal" class="btn btn-ghost">Read Meridian Insights</a>
+      </div>
+    </div>
+
+    <!-- ── Common questions ─────────────────────────────────────── -->
+    <div class="section reveal" id="faq">
+      <div class="section-label">Common questions</div>
+      <h2>Questions people ask first</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>What does XL Marketing Services do?</h3>
+          <p>XL is a strategic marketing and growth consultancy based in Dubai. We help marketing leaders clarify what makes their business worth choosing and put it to work in content, campaigns and sales conversations, through strategic advice, practical workshops and done-for-you delivery.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Who does XL work with?</h3>
+          <p>Founders, CEOs, CMOs and marketing leaders in technology, lifestyle and luxury, and health, wellness and biohacking, across the UAE, South Africa and the wider MEA region.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Where should we start?</h3>
+          <p>It depends on the problem. If you have a defined brief, start with the <a href="/working-with-us#content-studio">Content Studio</a>. If buyers don&rsquo;t find you or understand your offer, start with <a href="/services/ai-search-visibility">AI search visibility</a>. If you need better conversations with the right accounts, start with <a href="/services/b2b-growth-abm">B2B growth</a>. If you&rsquo;re not sure, the <a href="/diagnostics">free diagnostic</a> helps you decide.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is the Content Studio?</h3>
+          <p>The Content Studio is how you commission delivery. We research, write and develop content that helps buyers understand your offer and decide what to do next, and we agree exactly what we&rsquo;ll deliver and where it needs to be used.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What does the free website check measure?</h3>
+          <p>It checks technical signals: whether AI crawlers are allowed in, whether you have an llms.txt file and structured data, whether your title, description and main heading are clear, whether a sitemap exists and whether your text can be read without JavaScript. It does not show whether ChatGPT, Gemini or Perplexity currently mention your business.</p>
+        </div>
       </div>
     </div>
 
