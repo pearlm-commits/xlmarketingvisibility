@@ -193,7 +193,7 @@ blocks = [
           "<article><h3>A conversation with women who make things</h3><p>Craft, work and friendship, told by women about what they build.</p></article></div>"),
     # 09 Experience
     block("experience", "The experience",
-          "<h2>Write your own Unoccasion</h2><p>Nothing you type leaves your browser.</p>"
+          "<h2>Write your own Unoccasion</h2><p>Add your name, choose an occasion and an activity, then create your invitation. Nothing you type leaves your browser.</p>"
           "<div class='gen' id='gen' hidden><label for='g-name'>First name (optional)</label><input id='g-name' maxlength='30' autocomplete='off'>"
           "<label for='g-occasion'>Occasion</label><select id='g-occasion'><option>of absolutely no significance</option>"
           "<option>to celebrate an ordinary Tuesday</option><option>in honour of a quiet Sunday</option><option>to mark plans well kept</option>"
@@ -269,6 +269,7 @@ figcaption strong em { font-weight: 400; display: block; }
 .cards a { color: var(--forest); }
 .journey { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; list-style-position: inside; margin-bottom: 18px; }
 .journey li { border-top: 3px solid var(--lemon); padding-top: 10px; }
+#g-card { scroll-margin-top: 90px; }
 .gen { display: grid; gap: 6px; max-width: 420px; margin: 18px 0 24px; }
 .gen[hidden] { display: none; }
 .gen label { font-size: 13px; font-weight: 700; margin-top: 8px; }
@@ -329,7 +330,9 @@ SCRIPT = """  <dialog id="viewer" aria-label="Enlarged artwork">
       field('dress').textContent = activity.value;
     }
     gen.hidden = false;
-    document.getElementById('g-make').addEventListener('click', function () { render(); status.textContent = 'Your invitation is ready below.'; track('showcase_invitation_generate'); });
+    document.getElementById('g-make').addEventListener('click', function () { render(); status.textContent = 'Your invitation is ready below.';
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      card.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); track('showcase_invitation_generate'); });
     document.getElementById('g-reset').addEventListener('click', function () { name.value = ''; occasion.selectedIndex = 0; activity.selectedIndex = 0; render(); status.textContent = 'Invitation reset.'; });
     document.getElementById('g-copy').addEventListener('click', function () {
       render();
