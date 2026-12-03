@@ -163,6 +163,10 @@ export default async (req) => {
   if (first) sourceLines.push(`First visit: ${describeTouch(first)}`);
   if (last && (!first || last.ts !== first.ts)) sourceLines.push(`Latest source: ${describeTouch(last)}`);
 
+  /* The site link that led to the form, e.g. sc_showcase. Not tracking data: it is in the page URL. */
+  const linkSource = /^[a-z0-9_]{1,40}$/.test(data.link_source) ? data.link_source : '';
+  if (linkSource) sourceLines.push(`Enquiry link: ${linkSource}`);
+
   const contact = { Last_Name: lastName, Email: email };
   if (firstName) contact.First_Name = firstName;
   const role = clean(data.role, 100);
@@ -192,6 +196,7 @@ export default async (req) => {
     const id = row.details && row.details.id;
     const tags = [process.env.ZOHO_LEAD_TAG || 'Website enquiry'];
     if (first) tags.push(sourceTag(first));
+    if (linkSource) tags.push(`Link - ${linkSource}`);
     if (id) {
       for (const tag of tags) {
         const tagged = await bigin(auth, `/Contacts/${encodeURIComponent(id)}/actions/add_tags?tag_names=${encodeURIComponent(tag)}`, {
