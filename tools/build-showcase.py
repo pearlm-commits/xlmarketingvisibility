@@ -367,7 +367,8 @@ SCRIPT = """  <dialog id="viewer" aria-label="Enlarged artwork">
       });
       x.fillStyle = '#DCC68F'; x.fillRect(140, 1100, 800, 2);
       line('Don’t save the good things.', 1180, 46, '#6B4A08', 'italic');
-      line('Because you’re amazing.', 1245, 32, ink, 'italic');
+      line('Because you’re amazing.', 1232, 32, ink, 'italic');
+      line('An XL Marketing showcase · xluxemarketing.com/our-work/silverspoon-coco', 1286, 21, '#5B625D', '', true);
       var data = atob(c.toDataURL('image/png').split(',')[1]), bytes = new Uint8Array(data.length);
       for (var k = 0; k < data.length; k++) bytes[k] = data.charCodeAt(k);
       return new File([bytes], 'silverspoon-coco-invitation.png', { type: 'image/png' });
