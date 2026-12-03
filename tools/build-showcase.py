@@ -340,18 +340,52 @@ SCRIPT = """  <dialog id="viewer" aria-label="Enlarged artwork">
       return ['You are cordially invited.', field('sub').textContent, 'Guest of honour: ' + field('guest').textContent,
         'Date: Any day you please.', 'The plan: ' + field('dress').textContent, 'RSVP: Entirely optional.', 'Don\\u2019t save the good things.'].join('\\n');
     }
-    /* Share opens the visitor's own share menu or email draft; no address is asked for or seen here. */
+    /* The card drawn as a picture, in the browser: nothing is uploaded. */
+    function cardImage() {
+      render();
+      var c = document.createElement('canvas'), x = c.getContext('2d');
+      c.width = 1080; c.height = 1350;
+      x.fillStyle = '#FFFDF6'; x.fillRect(0, 0, 1080, 1350);
+      x.strokeStyle = '#C4A35A'; x.lineWidth = 3; x.strokeRect(24, 24, 1032, 1302);
+      x.strokeStyle = '#DCC68F'; x.lineWidth = 2; x.strokeRect(46, 46, 988, 1258);
+      var mono = card.querySelector('img');
+      if (mono.complete && mono.naturalWidth) { x.globalCompositeOperation = 'multiply'; x.drawImage(mono, 450, 100, 180, 180); x.globalCompositeOperation = 'source-over'; }
+      x.textAlign = 'center';
+      function line(text, y, size, colour, style, sans) {
+        var family = sans ? 'Inter, sans-serif' : '"Playfair Display", Georgia, serif';
+        do { x.font = (style || '') + ' ' + size + 'px ' + family; size -= 2; } while (x.measureText(text).width > 920 && size > 16);
+        x.fillStyle = colour; x.fillText(text, 540, y);
+      }
+      var gold = '#75530A', ink = '#211B12';
+      line('Silverspoon Coco', 340, 42, gold, 'italic');
+      line('You are cordially invited.', 460, 70, ink, 'italic');
+      line(field('sub').textContent, 525, 34, ink, 'italic');
+      [['GUEST OF HONOUR', field('guest').textContent], ['DATE', 'Any day you please.'],
+       ['THE PLAN', field('dress').textContent], ['RSVP', 'Entirely optional.']].forEach(function (row, n) {
+        line(row[0], 615 + n * 120, 22, gold, '600', true);
+        line(row[1], 660 + n * 120, 38, ink);
+      });
+      x.fillStyle = '#DCC68F'; x.fillRect(140, 1100, 800, 2);
+      line('Don’t save the good things.', 1180, 46, '#6B4A08', 'italic');
+      line('Because you’re amazing.', 1245, 32, ink, 'italic');
+      var data = atob(c.toDataURL('image/png').split(',')[1]), bytes = new Uint8Array(data.length);
+      for (var k = 0; k < data.length; k++) bytes[k] = data.charCodeAt(k);
+      return new File([bytes], 'silverspoon-coco-invitation.png', { type: 'image/png' });
+    }
+    /* Share the picture through the visitor's own share menu, or save it where that is not supported. */
     document.getElementById('g-share').addEventListener('click', function () {
-      var text = invitationText();
-      function byEmail() {
-        status.textContent = 'Opening a draft in your email app. If nothing opens, use Copy invitation.';
-        window.location.href = 'mailto:?subject=' + encodeURIComponent('You are cordially invited') + '&body=' + encodeURIComponent(text.replace(/\\n/g, '\\r\\n'));
+      var file = cardImage();
+      function save() {
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(file); a.download = file.name;
+        document.body.appendChild(a); a.click(); a.remove();
+        status.textContent = 'Invitation image downloaded. Attach it to a message to send it.';
       }
       track('showcase_invitation_share');
-      if (!navigator.share) return byEmail();
-      navigator.share({ title: 'You are cordially invited', text: text }).then(
+      if (!navigator.canShare || !navigator.canShare({ files: [file] })) return save();
+      navigator.share({ files: [file], title: 'You are cordially invited' }).then(
         function () { status.textContent = 'Invitation shared.'; },
-        function (err) { if (!err || err.name !== 'AbortError') byEmail(); });
+        function (err) { if (!err || err.name !== 'AbortError') save(); });
     });
     document.getElementById('g-copy').addEventListener('click', function () {
       var text = invitationText();
