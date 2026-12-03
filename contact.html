@@ -654,6 +654,7 @@
         /* A showcase link names itself in the URL (source=sc_showcase). */
         const linkSource = new URLSearchParams(window.location.search).get('source');
         if (linkSource && /^[a-z0-9_]{1,40}$/.test(linkSource)) {
+          formData.set('link_source', linkSource); /* read by the CRM function */
           const prior = formData.get('source_summary');
           formData.set('source_summary', (prior ? prior + ' | ' : '') + 'Enquiry link: ' + linkSource);
         }
