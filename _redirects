@@ -42,6 +42,9 @@
 /diagnostics/marketing-readiness.html    /diagnostics/marketing-readiness    301!
 /diagnostics/wellness-growth.html        /diagnostics/wellness-growth        301!
 
+/our-work.html                           /our-work                           301!
+/our-work/silverspoon-coco.html          /our-work/silverspoon-coco          301!
+
 # Diagnostics restructure — old single-page tool → dedicated /diagnostics
 # hub with two sub-pages. Query-matched rules must precede the plain
 # fallback so a request with ?tool=... hits the specific diagnostic.
