@@ -202,6 +202,7 @@ blocks = [
           "<option>Coffee, taken slowly.</option><option>A long walk.</option><option>A six-hour catch-up.</option><option>A good book.</option></select>"
           "<div class='cta-row'><button type='button' class='btn btn-primary' id='g-make'>Create invitation</button>"
           "<button type='button' class='btn btn-ghost' id='g-copy'>Copy invitation</button>"
+          "<button type='button' class='btn btn-ghost' id='g-share'>Share invitation</button>"
           "<button type='button' class='btn btn-ghost' id='g-reset'>Reset</button></div><p id='g-status' role='status'></p></div>"
           + card("id='g-card'").replace("<dt>Dress code</dt>", "<dt>The plan</dt>")
           + "<noscript><p class='note'>The invitation above works as it is. Personalising it needs JavaScript.</p></noscript>", "coco"),
@@ -334,10 +335,26 @@ SCRIPT = """  <dialog id="viewer" aria-label="Enlarged artwork">
       var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       card.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); track('showcase_invitation_generate'); });
     document.getElementById('g-reset').addEventListener('click', function () { name.value = ''; occasion.selectedIndex = 0; activity.selectedIndex = 0; render(); status.textContent = 'Invitation reset.'; });
-    document.getElementById('g-copy').addEventListener('click', function () {
+    function invitationText() {
       render();
-      var text = ['You are cordially invited.', field('sub').textContent, 'Guest of honour: ' + field('guest').textContent,
+      return ['You are cordially invited.', field('sub').textContent, 'Guest of honour: ' + field('guest').textContent,
         'Date: Any day you please.', 'The plan: ' + field('dress').textContent, 'RSVP: Entirely optional.', 'Don\\u2019t save the good things.'].join('\\n');
+    }
+    /* Share opens the visitor's own share menu or email draft; no address is asked for or seen here. */
+    document.getElementById('g-share').addEventListener('click', function () {
+      var text = invitationText();
+      function byEmail() {
+        status.textContent = 'Opening a draft in your email app. If nothing opens, use Copy invitation.';
+        window.location.href = 'mailto:?subject=' + encodeURIComponent('You are cordially invited') + '&body=' + encodeURIComponent(text.replace(/\\n/g, '\\r\\n'));
+      }
+      track('showcase_invitation_share');
+      if (!navigator.share) return byEmail();
+      navigator.share({ title: 'You are cordially invited', text: text }).then(
+        function () { status.textContent = 'Invitation shared.'; },
+        function (err) { if (!err || err.name !== 'AbortError') byEmail(); });
+    });
+    document.getElementById('g-copy').addEventListener('click', function () {
+      var text = invitationText();
       function failed() { status.textContent = 'Copying is blocked here. Select the invitation text to copy it.'; }
       if (!navigator.clipboard) return failed();
       navigator.clipboard.writeText(text).then(function () { status.textContent = 'Invitation copied.'; }, failed);
