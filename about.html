@@ -29,6 +29,7 @@
   <meta name="twitter:description" content="Meet XL Marketing Services, a strategic marketing and growth consultancy helping leaders improve positioning, go-to-market choices and commercial action." />
   <meta name="twitter:image" content="https://xluxemarketing.com/images/about-hero-photo.jpg" />
 
+  <link rel="preload" as="image" href="/images/about-hero-photo-360.jpg" imagesrcset="/images/about-hero-photo-360.jpg 360w, /images/about-hero-photo.jpg 630w" imagesizes="(max-width: 680px) 180px, 240px" fetchpriority="high" />
   <link rel="preload" href="/fonts/playfair-display-normal-400-600.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/inter-normal-400-800.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/ibm-plex-mono-normal-500-500.woff2" as="font" type="font/woff2" crossorigin />
@@ -661,7 +662,7 @@
         <div class="hero-banner-photo">
           <div class="hero-photo-dots" aria-hidden="true"></div>
           <div class="hero-photo-blob" aria-hidden="true"></div>
-          <img class="hero-photo-img" src="images/about-hero-photo.jpg" width="630" height="630" alt="Two members of the XL Marketing team, smiling, with a market map and network overlay behind them." loading="eager" decoding="async">
+          <img class="hero-photo-img" src="images/about-hero-photo.jpg" srcset="images/about-hero-photo-360.jpg 360w, images/about-hero-photo.jpg 630w" sizes="(max-width: 680px) 180px, 240px" width="630" height="630" alt="Two members of the XL Marketing team, smiling, with a market map and network overlay behind them." loading="eager" decoding="async">
         </div>
       </div>
     </div>
@@ -900,22 +901,31 @@
       if (sessionStorage.getItem('xl_sticky_cta_dismissed') === '1') return;
 
       var hero = document.querySelector('.hero');
-      var threshold = hero ? (hero.offsetTop + hero.offsetHeight) : 480;
+      var io = null, onScroll = null;
 
-      function onScroll() {
-        if (window.scrollY > threshold) {
-          bar.classList.add('is-visible');
-        } else {
-          bar.classList.remove('is-visible');
-        }
+      // Show the bar once the hero has scrolled out of view. An IntersectionObserver avoids
+      // measuring layout (offsetTop/offsetHeight) during load, which forced a reflow.
+      if (hero && 'IntersectionObserver' in window) {
+        io = new IntersectionObserver(function (entries) {
+          var e = entries[entries.length - 1];
+          bar.classList.toggle('is-visible', !e.isIntersecting && e.boundingClientRect.bottom < 0);
+        });
+        io.observe(hero);
+      } else {
+        // Fallback: measure lazily on first scroll, not at load.
+        var threshold = null;
+        onScroll = function () {
+          if (threshold === null) threshold = hero ? (hero.offsetTop + hero.offsetHeight) : 480;
+          bar.classList.toggle('is-visible', window.scrollY > threshold);
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
       }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
 
       closeBtn.addEventListener('click', function () {
         bar.classList.remove('is-visible');
         sessionStorage.setItem('xl_sticky_cta_dismissed', '1');
-        window.removeEventListener('scroll', onScroll);
+        if (io) io.disconnect();
+        if (onScroll) window.removeEventListener('scroll', onScroll);
       });
     })();
   </script>
