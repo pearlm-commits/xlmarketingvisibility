@@ -1,11 +1,12 @@
 # Long-lived caching for static assets. HTML stays revalidated on every visit
 # (Netlify's default) so content changes go live immediately.
-# Image and script file names are not fingerprinted, so keep these windows
-# modest: a changed file reaches returning visitors within the window.
+# Image and script file names are not fingerprinted. Images get 30 days: when
+# an image changes, save it under a NEW file name (e.g. hero-v3.jpg) so returning
+# visitors pick it up. Scripts keep a short 1-hour window.
 /images/*
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=2592000
 /work/*
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=2592000
 /*.js
   Cache-Control: public, max-age=3600
 /diagnostics/*.js
