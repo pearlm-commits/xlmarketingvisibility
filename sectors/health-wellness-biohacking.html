@@ -495,22 +495,31 @@
       if (sessionStorage.getItem('xl_sticky_cta_dismissed') === '1') return;
 
       var hero = document.querySelector('.hero');
-      var threshold = hero ? (hero.offsetTop + hero.offsetHeight) : 480;
+      var io = null, onScroll = null;
 
-      function onScroll() {
-        if (window.scrollY > threshold) {
-          bar.classList.add('is-visible');
-        } else {
-          bar.classList.remove('is-visible');
-        }
+      // Show the bar once the hero has scrolled out of view. An IntersectionObserver avoids
+      // measuring layout (offsetTop/offsetHeight) during load, which forced a reflow.
+      if (hero && 'IntersectionObserver' in window) {
+        io = new IntersectionObserver(function (entries) {
+          var e = entries[entries.length - 1];
+          bar.classList.toggle('is-visible', !e.isIntersecting && e.boundingClientRect.bottom < 0);
+        });
+        io.observe(hero);
+      } else {
+        // Fallback: measure lazily on first scroll, not at load.
+        var threshold = null;
+        onScroll = function () {
+          if (threshold === null) threshold = hero ? (hero.offsetTop + hero.offsetHeight) : 480;
+          bar.classList.toggle('is-visible', window.scrollY > threshold);
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
       }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
 
       closeBtn.addEventListener('click', function () {
         bar.classList.remove('is-visible');
         sessionStorage.setItem('xl_sticky_cta_dismissed', '1');
-        window.removeEventListener('scroll', onScroll);
+        if (io) io.disconnect();
+        if (onScroll) window.removeEventListener('scroll', onScroll);
       });
     })();
   </script>
