@@ -3,7 +3,7 @@
 <head>
 <meta name="robots" content="noindex">
   <!-- Cookie consent + gated analytics/pixel loader (see /consent.js) -->
-  <script src="/consent.js" defer></script>
+  
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -754,7 +754,7 @@
     .wc-gallery img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
     .wc-dots { display: none; }
     @media (max-width: 760px) {
-      .wc-gallery { display: flex; align-items: flex-start; gap: 12px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+      .wc-gallery { display: flex; align-items: flex-start; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; touch-action: pan-x pan-y; }
       .wc-gallery::-webkit-scrollbar { display: none; }
       .wc-gallery img { flex: 0 0 min(72vw, 300px); width: min(72vw, 300px); scroll-snap-align: start; }
       .wc-dots { display: flex; justify-content: center; gap: 8px; width: 100%; padding-top: 12px; }

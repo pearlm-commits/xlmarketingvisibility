@@ -334,7 +334,7 @@
     .hero-photo-dots { position: absolute; top: -28px; left: -28px; width: 84px; height: 56px; background-image: radial-gradient(var(--ember) 1.6px, transparent 1.6px); background-size: 12px 12px; opacity: 0.55; z-index: 0; }
     .hero-photo-img { position: relative; z-index: 1; display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: 50%; border: 5px solid var(--paper); box-shadow: 0 0 0 1px var(--border-mid); }
     @media (max-width: 680px) {
-      .hero-banner-grid { flex-direction: column-reverse; gap: 24px; }
+      .hero-banner-grid { flex-direction: column; gap: 24px; } .hero-banner-photo { order: -1; }
       .hero-banner-photo { max-width: 180px; margin-top: 0; }
       .hero-photo-dots { display: none; }
     }
@@ -1231,7 +1231,20 @@
       <h2>Strategy translated into execution</h2>
       <p class="lead center">Alongside strategic marketing leadership, the team behind XL Marketing has produced brand content, campaign creative and competition strategy, across UAE and GCC markets and for our own brand in South Africa.</p>
       <div class="work-grid">
-        
+        <a class="work-card wc-lead" href="/our-work/silverspoon-coco">
+          <div class="wc-gallery" role="group" aria-roledescription="carousel" aria-label="Silverspoon Coco creative examples: swipe to see more" tabindex="0">
+            <img src="work/silverspoon-coco/special-sunday-540.jpg" srcset="work/silverspoon-coco/special-sunday-420.jpg 420w, work/silverspoon-coco/special-sunday-540.jpg 540w" sizes="(max-width: 760px) min(72vw, 300px), 250px" width="540" height="675" alt="Silverspoon Coco concept: a woman in a pink satin robe enjoying Sunday coffee" loading="lazy" decoding="async">
+            <img src="work/silverspoon-coco/out-of-office-540.jpg" srcset="work/silverspoon-coco/out-of-office-420.jpg 420w, work/silverspoon-coco/out-of-office-540.jpg 540w" sizes="(max-width: 760px) min(72vw, 300px), 250px" width="540" height="675" alt="Silverspoon Coco concept: a woman in sunglasses and a striped swimsuit relaxing by the sea" loading="lazy" decoding="async">
+            <img src="work/silverspoon-coco/had-places-540.jpg" srcset="work/silverspoon-coco/had-places-420.jpg 420w, work/silverspoon-coco/had-places-540.jpg 540w" sizes="(max-width: 760px) min(72vw, 300px), 250px" width="540" height="675" alt="Silverspoon Coco concept: a woman in a black crop top and cream trousers walking through a city street" loading="lazy" decoding="async">
+          </div>
+          <div class="wc-dots" aria-hidden="true"><span class="is-active"></span><span></span><span></span></div>
+          <div class="wc-body">
+            <div class="wc-eyebrow">Owned-brand showcase &bull; Historical work + 2026 creative exploration</div>
+            <div class="wc-title">Silverspoon Coco | Don&rsquo;t save the good things.</div>
+            <div class="wc-desc">What if an intimate apparel brand could make ordinary life a reason to buy something extraordinary? Explore how we connect brand positioning, product marketing and creative content through an independent reimagining of a brand we co-founded.</div>
+            <span class="btn btn-ghost">Explore the showcase</span>
+          </div>
+        </a>
         <div class="work-card">
           <div class="wc-media">
             <picture>

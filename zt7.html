@@ -1120,34 +1120,6 @@
   <!-- Announcement bar. To change the campaign, edit the message and link below.
        Optional: add data-end="2027-01-31" to hide it automatically after that date.
        Visitors can dismiss it for their visit; it stays hidden if JavaScript is off. -->
-  <div class="announce" id="announce" role="region" aria-label="Announcement" hidden>
-    <div class="announce-inner">
-      <span><strong>Free AI website check</strong><span class="announce-more">: see how readable your site is to AI tools.</span></span>
-      <a class="announce-cta" href="#site-scan" data-scan-link>Scan my site &rarr;</a>
-      <button type="button" class="announce-close" id="announce-close" aria-label="Dismiss announcement">&times;</button>
-    </div>
-  </div>
-  <script>
-    (function () {
-      var el = document.getElementById('announce');
-      if (!el) return;
-      var root = document.documentElement;
-      var off = false;
-      try { off = sessionStorage.getItem('xl-announce-off') === '1'; } catch (e) {}
-      var end = el.getAttribute('data-end');
-      if (end && Date.now() > Date.parse(end)) off = true;
-      el.hidden = off;
-      function setH() { root.style.setProperty('--announce-h', el.hidden ? '0px' : el.offsetHeight + 'px'); }
-      setH();
-      window.addEventListener('resize', setH);
-      window.addEventListener('load', setH);
-      document.getElementById('announce-close').addEventListener('click', function () {
-        el.hidden = true;
-        try { sessionStorage.setItem('xl-announce-off', '1'); } catch (e) {}
-        setH();
-      });
-    })();
-  </script>
   <div class="page-wrap">
 
     <!-- ── Navigation ─────────────────────────────────────────── -->
@@ -1237,6 +1209,7 @@
             <img src="work/silverspoon-coco/out-of-office-540.jpg" srcset="work/silverspoon-coco/out-of-office-420.jpg 420w, work/silverspoon-coco/out-of-office-540.jpg 540w" sizes="(max-width: 760px) min(72vw, 300px), 250px" width="540" height="675" alt="Silverspoon Coco concept: a woman in sunglasses and a striped swimsuit relaxing by the sea" loading="lazy" decoding="async">
             <img src="work/silverspoon-coco/had-places-540.jpg" srcset="work/silverspoon-coco/had-places-420.jpg 420w, work/silverspoon-coco/had-places-540.jpg 540w" sizes="(max-width: 760px) min(72vw, 300px), 250px" width="540" height="675" alt="Silverspoon Coco concept: a woman in a black crop top and cream trousers walking through a city street" loading="lazy" decoding="async">
           </div>
+          <div class="wc-dots" aria-hidden="true"><span class="is-active"></span><span></span><span></span></div>
           <div class="wc-body">
             <div class="wc-eyebrow">Owned-brand showcase &bull; Historical work + 2026 creative exploration</div>
             <div class="wc-title">Silverspoon Coco | Don&rsquo;t save the good things.</div>
@@ -1684,6 +1657,24 @@
         if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     });
+  </script>
+  <script>
+    // Keep the carousel dots in step with the swipe position (mobile only; the dots are hidden on desktop).
+    (function () {
+      var g = document.querySelector('.wc-gallery'), dots = document.querySelectorAll('.wc-dots span');
+      if (!g || !dots.length) return;
+      var ticking = false;
+      g.addEventListener('scroll', function () {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () {
+          ticking = false;
+          var max = g.scrollWidth - g.clientWidth;
+          var i = max > 0 ? Math.round((g.scrollLeft / max) * (dots.length - 1)) : 0;
+          dots.forEach(function (d, n) { d.classList.toggle('is-active', n === i); });
+        });
+      }, { passive: true });
+    })();
   </script>
   <script src="/site-scan.js" defer></script>
   <script src="/search.js" defer></script>
