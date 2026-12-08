@@ -744,7 +744,20 @@
     .work-card:hover { border-color: var(--mustard); box-shadow: var(--shadow); }
 
     .work-card.wc-lead { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; text-decoration: none; text-align: left; }
-    .wc-lead img { width: 240px; max-width: 100%; height: auto; margin: 0 auto; display: block; }
+    /* Showcase images: three across on desktop, a swipeable carousel on mobile. */
+    .work-card.wc-lead { min-width: 0; flex-direction: column; align-items: stretch; }
+    .wc-gallery { min-width: 0; width: 100%; max-width: 100%; flex: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 16px 16px 0; box-sizing: border-box; }
+    .wc-gallery img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+    .wc-dots { display: none; }
+    @media (max-width: 760px) {
+      .wc-gallery { display: flex; align-items: flex-start; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; touch-action: pan-x pan-y; }
+      .wc-gallery::-webkit-scrollbar { display: none; }
+      .wc-gallery img { flex: 0 0 min(72vw, 300px); width: min(72vw, 300px); scroll-snap-align: start; }
+      .wc-dots { display: flex; justify-content: center; gap: 8px; width: 100%; padding-top: 12px; }
+      .wc-dots span { width: 7px; height: 7px; border-radius: 50%; background: var(--border-mid); transition: background .2s, transform .2s; }
+      .wc-dots span.is-active { background: var(--forest); transform: scale(1.25); }
+    }
+    .wc-gallery:focus-visible { outline: 2px solid var(--forest); outline-offset: -2px; }
     .wc-lead .wc-body { flex: 1; min-width: 240px; padding: 20px; }
     .wc-lead .wc-eyebrow { font-size: 11px; font-weight: 700; color: var(--mustard-dk); margin-bottom: 10px; }
     .work-card.wc-lead .wc-title { font-size: 18px; }
@@ -1215,7 +1228,12 @@
       <p class="lead center">Alongside strategic marketing leadership, the team behind XL Marketing has produced brand content, campaign creative and competition strategy, across UAE and GCC markets and for our own brand in South Africa.</p>
       <div class="work-grid">
         <a class="work-card wc-lead" href="/our-work/silverspoon-coco">
-          <img src="work/silverspoon-coco/special-sunday-540.jpg" srcset="work/silverspoon-coco/special-sunday-420.jpg 420w, work/silverspoon-coco/special-sunday-540.jpg 540w" sizes="240px" width="540" height="675" alt="Silverspoon Coco concept: a woman in a pink satin robe enjoying Sunday coffee" loading="lazy" decoding="async">
+          <div class="wc-gallery" role="group" aria-roledescription="carousel" aria-label="Silverspoon Coco creative examples: swipe to see more" tabindex="0">
+            <img src="work/silverspoon-coco/special-sunday-540.jpg" srcset="work/silverspoon-coco/special-sunday-420.jpg 420w, work/silverspoon-coco/special-sunday-540.jpg 540w" sizes="(max-width: 760px) min(72vw, 300px), 250px" width="540" height="675" alt="Silverspoon Coco concept: a woman in a pink satin robe enjoying Sunday coffee" loading="lazy" decoding="async">
+            <img src="work/silverspoon-coco/out-of-office-540.jpg" srcset="work/silverspoon-coco/out-of-office-420.jpg 420w, work/silverspoon-coco/out-of-office-540.jpg 540w" sizes="(max-width: 760px) min(72vw, 300px), 250px" width="540" height="675" alt="Silverspoon Coco concept: a woman in sunglasses and a striped swimsuit relaxing by the sea" loading="lazy" decoding="async">
+            <img src="work/silverspoon-coco/had-places-540.jpg" srcset="work/silverspoon-coco/had-places-420.jpg 420w, work/silverspoon-coco/had-places-540.jpg 540w" sizes="(max-width: 760px) min(72vw, 300px), 250px" width="540" height="675" alt="Silverspoon Coco concept: a woman in a black crop top and cream trousers walking through a city street" loading="lazy" decoding="async">
+          </div>
+          <div class="wc-dots" aria-hidden="true"><span class="is-active"></span><span></span><span></span></div>
           <div class="wc-body">
             <div class="wc-eyebrow">Owned-brand showcase &bull; Historical work + 2026 creative exploration</div>
             <div class="wc-title">Silverspoon Coco | Don&rsquo;t save the good things.</div>
@@ -1663,6 +1681,24 @@
         if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     });
+  </script>
+  <script>
+    // Keep the carousel dots in step with the swipe position (mobile only; the dots are hidden on desktop).
+    (function () {
+      var g = document.querySelector('.wc-gallery'), dots = document.querySelectorAll('.wc-dots span');
+      if (!g || !dots.length) return;
+      var ticking = false;
+      g.addEventListener('scroll', function () {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () {
+          ticking = false;
+          var max = g.scrollWidth - g.clientWidth;
+          var i = max > 0 ? Math.round((g.scrollLeft / max) * (dots.length - 1)) : 0;
+          dots.forEach(function (d, n) { d.classList.toggle('is-active', n === i); });
+        });
+      }, { passive: true });
+    })();
   </script>
   <script src="/site-scan.js" defer></script>
   <script src="/search.js" defer></script>
