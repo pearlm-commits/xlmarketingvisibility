@@ -572,6 +572,7 @@
         <li><strong>Analytics data</strong> via Google Analytics — pages viewed, referring site, approximate location, device and browser type, and time on page.</li>
         <li><strong>Behaviour analytics data</strong> via Microsoft Clarity, including heatmaps and session recordings that show how you click, scroll and move through our pages, plus device, browser and approximate location. We use this to find and fix usability problems.</li>
         <li><strong>Visitor identification data</strong> via a pixel from Leadsy.ai (operating on Instantly.ai's technology) — this attempts to match your visit to the company you work for using your IP address and publicly available business data, so our sales team can follow up with relevant prospects. It is designed to identify companies, not private individuals, and is not used to identify consumers browsing in a personal capacity.</li>
+        <li><strong>Display currency</strong> — if you choose a currency in the header menu, we remember your choice on your device (via <code>localStorage</code>) so prices appear in that currency on every page. It is a display preference only, is not sent to us and is not used for tracking.</li>
         <li><strong>Local session data</strong> — a small browser flag (via <code>sessionStorage</code>) that remembers if you've dismissed our sticky call-to-action bar. This stays on your device, is not sent to us, and clears when you close your browser.</li>
         <li><strong>Source of your visit</strong> — if you accept our cookie banner, we remember on your device (via <code>localStorage</code>) the campaign link or website that brought you to us and the first page you visited, for up to 30 days. If you send us an enquiry through the contact form, this is included with it so we can see which channels lead to conversations. It is not shared with anyone else, and you can clear it at any time through your browser settings.</li>
       </ul>
@@ -661,5 +662,6 @@
     });
   </script>
   <script src="/search.js" defer></script>
+  <script src="/currency.js" defer></script>
 </body>
 </html>

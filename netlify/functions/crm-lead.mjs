@@ -17,6 +17,11 @@
      ZOHO_LEAD_TAG        optional. Tag added to each contact.
                           Defaults to "Website enquiry".
 
+   Also used by the AI Discovery Readiness Assessment results screen
+   (form_type "Readiness report request"), which adds assessment_type,
+   assessment_score and marketing_consent. Each contact is tagged with its
+   enquiry type, and "Marketing consent" when that was given.
+
    Flow: exchange the refresh token for a short-lived access token, create
    the Contact (name, email, role, and the enquiry details and, when the
    visitor accepted cookies, where they came from in the description), then
@@ -146,6 +151,9 @@ export default async (req) => {
 
   const details = [
     ['Enquiry type', clean(data.form_type, 100)],
+    ['Assessment', clean(data.assessment_type, 100)],
+    ['Assessment score', clean(data.assessment_score, 40)],
+    ['Marketing consent', data.marketing_consent === 'yes' ? 'Yes, agreed to marketing emails' : (data.marketing_consent === 'no' ? 'No' : '')],
     ['Package', clean(data.package_interest, 150)],
     ['Organisation', clean(data.organisation, 150)],
     ['Website', clean(data.website_url, 200)],
@@ -197,6 +205,9 @@ export default async (req) => {
     const tags = [process.env.ZOHO_LEAD_TAG || 'Website enquiry'];
     if (first) tags.push(sourceTag(first));
     if (linkSource) tags.push(`Link - ${linkSource}`);
+    const formType = clean(data.form_type, 100).replace(/[^A-Za-z0-9 .\-_]/g, '').trim().slice(0, 40);
+    if (formType) tags.push(`Type - ${formType}`);
+    if (data.marketing_consent === 'yes') tags.push('Marketing consent');
     if (id) {
       for (const tag of tags) {
         const tagged = await bigin(auth, `/Contacts/${encodeURIComponent(id)}/actions/add_tags?tag_names=${encodeURIComponent(tag)}`, {

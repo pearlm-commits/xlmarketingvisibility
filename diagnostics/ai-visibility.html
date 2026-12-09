@@ -1530,7 +1530,7 @@
       {
         "@type": "WebPage",
         "name": "AI Discovery Readiness Assessment: Free Self-Assessment",
-        "description": "A free 12-question self-assessment for B2B enterprise and lifestyle leaders across the UAE, South Africa and MEA, showing where a business may be losing opportunities across discovery, understanding, credibility and customer choice in AI and search.",
+        "description": "A free 12-question self-assessment for B2B enterprise and lifestyle leaders internationally, showing where a business may be losing opportunities across discovery, understanding, credibility and customer choice in AI and search.",
         "url": "https://xluxemarketing.com/diagnostics/ai-visibility",
         "isPartOf": { "@type": "WebSite", "@id": "https://xluxemarketing.com/#website", "name": "XL Marketing Services", "url": "https://xluxemarketing.com/" }
       },
@@ -1657,9 +1657,7 @@
         <h2 class="hero-title">Two free diagnostics.<br/>One honest read on where you stand.</h2>
         <p class="hero-sub">
           Choose the assessment that matches where you're stuck. Built for B2B enterprise
-          and lifestyle leaders navigating the UAE, South Africa and the wider MEA
-          region, both take around four minutes and end with a scored report sent to
-          your inbox.
+          and lifestyle leaders navigating discovery in international markets, both take around four minutes and end with a scored report you can save as a PDF.
         </p>
       </div>
 
@@ -1699,6 +1697,7 @@
           understanding, credibility and customer choice, and which priorities are worth
           investigating first.
         </p>
+        <p class="hero-sub" style="margin-top:12px"><strong>Free, and no email needed.</strong> You will see your full results as soon as you finish. Sharing your details afterwards is optional.</p>
 
         <!-- ── Proof Module: stat callout (reusable pattern — num + qualifier + source) ──
              85% stat source: AirOps, "The Influence of Off-Site Signals in AI Search"
@@ -2029,22 +2028,25 @@
 
 
           <div class="cta-block">
-            <h3>Next: turn your readiness profile into decisions.</h3>
+            <h3>Your score is a starting point. Your next decision matters more.</h3>
             <p>
-              XL Marketing Services works with brand and marketing leaders to find where buyers
-              lose sight of a business, and which changes are worth making first. The next step
-              is a 30-minute strategy call: no sales pitch, just a clear view of your three
-              highest-priority levers.
+              Your readiness profile reflects the information you have shared about your business.
+              It identifies areas worth investigating, but it does not establish how search engines
+              or AI platforms currently represent your brand.
+            </p>
+            <p>
+              Our strategy workshops combine your assessment with practical discovery testing and
+              commercial context to establish what deserves your attention first.
             </p>
             <div class="cta-btn-row">
-              <a href="/contact?service=AI%20Discovery%20Readiness%20Assessment%20results" class="btn btn-gold">
-                Secure Executive Briefing
+              <a href="/discovery-to-decision#workshops" class="btn btn-gold" onclick="XLDiag.track('diagnostic_workshop_click', { diagnostic: state.mode })">
+                Explore the Strategy Workshops
               </a>
-              <a href="#" class="btn btn-ghost" onclick="return goToReportUnlock()">
-                Download my report
+              <a href="/contact?service=AI%20Discovery%20Readiness%20Assessment%20results" class="btn btn-ghost">
+                Discuss My Results
               </a>
             </div>
-            <p class="text-muted" style="font-size:13px;line-height:1.6;margin-top:16px">Want to test these findings against real prompts? <a href="/discovery-to-decision#workshops" style="color:var(--forest-mid);font-weight:600">Explore the strategy workshops</a>, from $200.</p>
+            <p style="font-size:13px;line-height:1.6;margin-top:16px"><a href="#" id="cta-report-link" onclick="return goToReportUnlock()" style="font-weight:600;text-decoration:underline">Get my readiness report</a></p>
           </div>
 
           <div class="text-center mt16">
@@ -3040,8 +3042,9 @@
     /* ================================================================
       RESULTS: CLIENT DETAILS + REPORT UNLOCK
       The score, breakdown and priorities show with no details needed.
-      Downloading the PDF report asks for name + email + consent; only
-      then are details sent to Sender and results to Formspree.
+      The optional report request asks for name + email (and, separately,
+      optional marketing consent); details go to the CRM and results to Formspree,
+      and to Sender only with marketing consent.
     ================================================================ */
     function renderClientBits() {
       const isR     = state.mode === 'readiness';
@@ -3075,31 +3078,41 @@
         : `<p>AI systems increasingly shape which businesses buyers consider before they reach a search results page. This brief summarises, based on your answers, where ${esc(c.company) || 'your business'} may be well placed and where it may be losing opportunities across discovery, understanding, credibility and customer choice. It reflects self-assessment, not tested AI or buyer behaviour.</p>`;
     }
 
+    /* Report delivery. The report is generated from the assessment answers
+       already on screen and is saved as a PDF. Set EMAIL_DELIVERY_LIVE to
+       true only once an email route exists (e.g. the Sender automation that
+       sends the guide); until then no copy promises an emailed report or guide. */
+    const EMAIL_DELIVERY_LIVE = false;
+
     const REPORT_COPY = {
       visibility: {
         guide:   'How to Be Found Online Circa 2026',
-        consent: 'I am happy for XL Marketing Services to contact me about my assessment results and relevant services. I understand my data will be handled in accordance with applicable privacy regulations.',
+        marketingConsent: 'Optional: I would also like occasional emails from XL Marketing Services about AI discovery and marketing strategy. I can unsubscribe at any time.',
         website: true
       },
       readiness: {
         guide:   null, /* no guide exists yet: set a title here once one is in Sender */
-        consent: 'I am happy for XL Marketing Services to contact me about my results and relevant services, and to send me periodic marketing efficiency and effectiveness tips. I understand my data will be handled in accordance with applicable privacy regulations.',
+        marketingConsent: 'Optional: I would also like occasional emails from XL Marketing Services with marketing efficiency and effectiveness tips. I can unsubscribe at any time.',
         website: true
       }
     };
+
+    function reportButtonLabel() { return EMAIL_DELIVERY_LIVE ? 'Email Me My Readiness Report' : 'Get My Readiness Report'; }
 
     function renderUnlock() {
       const isR  = state.mode === 'readiness';
       const slot = document.getElementById(isR ? 'report-unlock-r' : 'report-unlock');
       const copy = REPORT_COPY[state.mode];
+      const link = document.getElementById('cta-report-link');
+      if (link) link.textContent = EMAIL_DELIVERY_LIVE ? 'Email me my readiness report' : 'Get my readiness report';
 
       if (state.reportUnlocked) {
         slot.innerHTML = `
           <div class="unlock-card">
             <div class="unlock-done">
               <div class="ud-head"><span>✓</span><span>Your report is ready</span></div>
-              <p>Your download should open now: choose <strong>Save as PDF</strong> as the destination.${copy.guide ? ` Your free guide, <em>${copy.guide}</em>, will land in your inbox within the hour.` : ''}</p>
-              <div><button type="button" class="btn btn-primary" onclick="downloadReport()">Download again</button></div>
+              <p>Your report opens now: choose <strong>Save as PDF</strong> as the destination.${EMAIL_DELIVERY_LIVE && copy.guide && state.client.marketingConsent ? ` Your free guide, <em>${copy.guide}</em>, will land in your inbox within the hour.` : ''}</p>
+              <div><button type="button" class="btn btn-primary" onclick="downloadReport()">Open my report again</button></div>
             </div>
           </div>`;
         return;
@@ -3107,34 +3120,31 @@
 
       slot.innerHTML = `
         <div class="unlock-card" id="${isR ? 'unlock-card-r' : 'unlock-card'}">
-          <div class="section-label">Keep your results</div>
-          <h3>Download your full report</h3>
-          <p class="unlock-intro">Save this report as a PDF to keep or share with your team${copy.guide ? `, and we'll send you our free guide, <em>${copy.guide}</em>` : ''}.</p>
+          <div class="section-label">Optional</div>
+          <h3>${EMAIL_DELIVERY_LIVE ? 'Email me my readiness report' : 'Get your readiness report'}</h3>
+          <p class="unlock-intro">Your score and priorities are shown above, and you do not need to share any details to see them. If you would like your readiness report, generated from the answers you have given, tell us who it is for. ${EMAIL_DELIVERY_LIVE ? 'We will email it to you.' : 'It opens on screen to save as a PDF, and we receive a copy of your results with your details.'}</p>
           <div class="form-grid">
             <div class="form-group">
-              <label for="u-name-${state.mode}">Your name</label>
+              <label for="u-name-${state.mode}">Name</label>
               <input type="text" id="u-name-${state.mode}" placeholder="Jane Smith" autocomplete="name" />
             </div>
             <div class="form-group">
               <label for="u-email-${state.mode}">Work email</label>
               <input type="email" id="u-email-${state.mode}" placeholder="jane@acme.com" autocomplete="email" />
             </div>
-            <div class="form-group">
-              <label for="u-company-${state.mode}">Company name <span style="font-weight:300;text-transform:none;letter-spacing:0">(optional)</span></label>
-              <input type="text" id="u-company-${state.mode}" placeholder="Acme Ltd" autocomplete="organization" />
-            </div>
-            <div class="form-group">
-              <label for="u-website-${state.mode}">Website URL <span style="font-weight:300;text-transform:none;letter-spacing:0">(optional)</span></label>
+            <div class="form-group full">
+              <label for="u-website-${state.mode}">Company website <span style="font-weight:300;text-transform:none;letter-spacing:0">(optional)</span></label>
               <input type="url" id="u-website-${state.mode}" placeholder="https://acme.com" autocomplete="url" />
             </div>
           </div>
+          <p class="text-muted" style="font-size:12px;line-height:1.6;margin:0 0 10px">We use these details to prepare your report and to respond to your results. See our <a href="/privacy" style="color:inherit">Privacy Policy</a>.</p>
           <div class="consent-row">
             <input type="checkbox" id="u-consent-${state.mode}" />
             <label class="consent-text" for="u-consent-${state.mode}" style="text-transform:none;letter-spacing:0;font-weight:300;font-size:12px">
-              ${copy.consent} See our <a href="/privacy">Privacy Policy</a>.
+              ${copy.marketingConsent}
             </label>
           </div>
-          <button type="button" class="btn btn-primary btn-full" onclick="unlockReport()">Download my report &rarr;</button>
+          <button type="button" class="btn btn-primary btn-full" onclick="unlockReport()">${reportButtonLabel()} &rarr;</button>
         </div>`;
     }
 
@@ -3153,32 +3163,52 @@
       const val     = id => (document.getElementById(`u-${id}-${state.mode}`).value || '').trim();
       const name    = val('name');
       const email   = val('email');
-      const consent = document.getElementById(`u-consent-${state.mode}`).checked;
+      const website = val('website');
+      const marketingConsent = document.getElementById(`u-consent-${state.mode}`).checked;
 
       if (!name || !email) {
-        alert('Please enter your name and email address to download your report.');
+        alert('Please enter your name and email address to get your report.');
         return;
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         alert('Please enter a valid email address.');
         return;
       }
-      if (!consent) {
-        alert('Please confirm you are happy for us to contact you before downloading.');
-        return;
-      }
 
-      Object.assign(state.client, { name, email, company: val('company'), website: val('website') });
+      Object.assign(state.client, { name, email, website, marketingConsent });
       state.reportUnlocked = true;
 
-      /* Add to Sender via Netlify serverless function (netlify/functions/subscribe.mjs) — key stays server-side */
-      fetch('/.netlify/functions/subscribe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(state.mode === 'readiness' ? { ...state.client, tool: 'readiness' } : state.client)
-      }).catch(() => { /* Silently ignore — do not block the user */ });
+      /* Marketing list (Sender via netlify/functions/subscribe.mjs; the token stays server-side):
+         only with the separate, optional marketing consent. Receiving the report is not marketing consent. */
+      if (marketingConsent) {
+        fetch('/.netlify/functions/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(state.mode === 'readiness' ? { ...state.client, tool: 'readiness' } : state.client)
+        }).catch(() => { /* Silently ignore: do not block the user */ });
+      }
+
+      /* CRM (Zoho Bigin via netlify/functions/crm-lead.mjs): submitted details, assessment type, score
+         and acquisition source. Best-effort, so a CRM problem never blocks the report. */
+      try {
+        const attribution = window.XLAttribution ? window.XLAttribution.get() : null;
+        fetch('/.netlify/functions/crm-lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(Object.assign({
+            name, email, website_url: website,
+            form_type: 'Readiness report request',
+            assessment_type: state.mode === 'readiness' ? 'Marketing Readiness Diagnostic' : 'AI Discovery Readiness Assessment',
+            assessment_score: getOverallScore().pct + ' / 100',
+            marketing_consent: marketingConsent ? 'yes' : 'no'
+          }, attribution ? { attribution } : {})),
+          keepalive: true
+        }).catch(() => {});
+      } catch (err) { /* ignore */ }
 
       if (state.mode === 'readiness') sendResultsEmailReadiness(); else sendResultsEmail();
+      /* Analytics carry no names or emails */
+      XLDiag.track('diagnostic_report_requested', { diagnostic: state.mode, marketing_consent: marketingConsent ? 'yes' : 'no' });
       XLDiag.track('diagnostic_report_unlock', { diagnostic: state.mode });
 
       renderClientBits();
@@ -3577,5 +3607,6 @@
     });
   </script>
   <script src="/search.js" defer></script>
+  <script src="/currency.js" defer></script>
 </body>
 </html>

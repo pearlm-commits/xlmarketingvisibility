@@ -433,6 +433,13 @@
     .example-card dd { font-family: 'Playfair Display', Georgia, serif; font-size: 16px; line-height: 1.6; color: var(--ink); }
     @media (max-width: 560px) { .example-card dl { grid-template-columns: 1fr; gap: 2px; } .example-card dd { margin-bottom: 12px; } }
 
+    .d2d-early { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 24px 0 8px; }
+    @media (max-width: 820px) { .d2d-early { grid-template-columns: 1fr; } }
+    .d2d-early-item { border: 1px solid var(--border-mid); background: var(--paper); padding: 18px 20px 20px; }
+    .d2d-early-item h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 500; font-size: 19px; color: var(--forest); margin: 0 0 2px; line-height: 1.3; }
+    .d2d-early-item .de-price { font-family: 'Inter', sans-serif; font-weight: 800; font-size: 24px; color: var(--ink); margin: 2px 0 8px; }
+    .d2d-early-item p { font-size: 14px; line-height: 1.6; color: var(--forest-mid); }
+    .d2d-early-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 18px; }
     .pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 26px 0; }
     @media (max-width: 820px) { .pkg-grid { grid-template-columns: 1fr; } }
     .pkg-card { border: 1px solid var(--border-mid); background: var(--paper); padding: 22px 22px 24px; display: flex; flex-direction: column; }
@@ -772,12 +779,41 @@
       </div>
     </div>
 
+    <!-- ── Commercial introduction + early workshop summary ─────── -->
+    <div class="section reveal" id="start-here">
+      <p class="prose">An AI visibility report shows you where you stand. A strategy helps you decide where to go next.</p>
+      <p class="prose">Our workshops help founders, marketing leaders and agency teams investigate how their businesses are discovered, understood and evaluated, and turn that evidence into practical marketing decisions.</p>
+      <p class="prose">Choose a focused starting point or a more comprehensive strategic engagement.</p>
+      <div class="d2d-early">
+        <div class="d2d-early-item">
+          <h3>Discovery Starter</h3>
+          <div class="de-price" data-fx>$200</div>
+          <p>90 minutes to understand your visibility gaps and establish your first practical action plan.</p>
+        </div>
+        <div class="d2d-early-item">
+          <h3>Positioning Lab</h3>
+          <div class="de-price" data-fx>$497</div>
+          <p>Three hours to clarify how customers and AI systems understand your business, examine selected competitors and build a positioning-led strategy.</p>
+        </div>
+        <div class="d2d-early-item">
+          <h3>Strategy Intensive</h3>
+          <div class="de-price" data-fx>$950</div>
+          <p>A full-day engagement connecting all six diagnostic levers into a practical 12-week strategy.</p>
+        </div>
+      </div>
+      <div class="d2d-early-cta">
+        <a href="#workshop-comparison" class="btn btn-gold" data-track="discovery_workshop_click" data-pkg="all" data-loc="early-summary">Compare Workshops</a>
+        <span data-fx-selector></span>
+      </div>
+      <p class="d2d-note" data-fx-note>Prices are in US dollars. Your billing currency, any applicable taxes and the final fee are confirmed in your proposal.</p>
+    </div>
+
     <!-- ── Answer-first summary (the question buyers are asking) ──── -->
     <div class="section reveal" id="short-answer">
       <div class="answer-first">
         <h2>What is an AI discovery strategy, and how is it different from an AI visibility audit?</h2>
         <p>An AI visibility audit tells you what AI platforms and search results currently say about your business. An AI discovery strategy goes further. It investigates why your business is or isn't being considered at each stage of the buyer's decision, what influences those choices, and which changes are worth making, then turns the evidence into a prioritised plan.</p>
-        <p>XL Marketing is a strategic marketing consultancy, not a reporting tool. We use visibility evidence to help you decide what to change, starting with <a href="#workshops">strategy workshops from $200</a>. See <a href="#map">how the Discovery-to-Decision Map works</a>.</p>
+        <p>XL Marketing is a strategic marketing consultancy, not a reporting tool. We use visibility evidence to help you decide what to change, starting with <a href="#workshops" data-fx>strategy workshops from $200</a>. See <a href="#map">how the Discovery-to-Decision Map works</a>.</p>
       </div>
     </div>
 
@@ -1083,13 +1119,14 @@
           <a href="/contact?package=strategy-intensive" class="btn btn-gold" aria-label="Enquire about the Strategy Intensive" data-track="discovery_workshop_click" data-pkg="strategy-intensive" data-loc="package-card">Enquire now</a>
         </div>
       </div>
-      <p class="d2d-note">You tell us about your business first. We reply within two working days to confirm fit, scope and timing. All prices are in US dollars.</p>
+      <p class="d2d-note">You tell us about your business first. We reply within two working days to confirm fit, scope and timing.</p>
+      <p class="d2d-note" data-fx-note>Prices are in US dollars. Your billing currency, any applicable taxes and the final fee are confirmed in your proposal.</p>
 
-      <h3 class="sub-h">What actually changes between packages</h3>
+      <h3 class="sub-h" id="workshop-comparison" style="scroll-margin-top:130px">What actually changes between packages</h3>
       <div class="d2d-table-wrap">
         <table class="d2d-table">
           <caption>Deliverables by package</caption>
-          <thead><tr><th scope="col">Deliverable</th><th scope="col">$200 Starter</th><th scope="col">$497 Lab</th><th scope="col">$950 Intensive</th></tr></thead>
+          <thead><tr><th scope="col">Deliverable</th><th scope="col" data-fx>$200 Starter</th><th scope="col" data-fx>$497 Lab</th><th scope="col" data-fx>$950 Intensive</th></tr></thead>
           <tbody>
             <tr><th scope="row">Self-assessment review</th><td>Included</td><td>Included</td><td>Included</td></tr>
             <tr><th scope="row">AI visibility index snapshot</th><td>Basic</td><td>Comparative</td><td>Expanded</td></tr>
@@ -1175,7 +1212,7 @@
         <h3>Credits toward deeper work</h3>
         <ul>
           <li><strong>Full credit:</strong> the fee you pay for any workshop is credited in full against a Sprint, Growth Audit or Studio Partnership commissioned within 90 days.</li>
-          <li><strong>Step-up credit:</strong> within 14 days of a Discovery Starter, $100 of the Starter fee applies toward the Positioning Lab, or $200 toward the Strategy Intensive.</li>
+          <li data-fx><strong>Step-up credit:</strong> within 14 days of a Discovery Starter, $100 of the Starter fee applies toward the Positioning Lab, or $200 toward the Strategy Intensive.</li>
         </ul>
         <p>A workshop fee can be credited once, toward one of the options above. The credits do not combine on the same fee.</p>
       </div>
@@ -1332,6 +1369,8 @@
         if (el.getAttribute('data-loc')) p.location = el.getAttribute('data-loc');
         if (el.getAttribute('data-dest')) p.destination = el.getAttribute('data-dest');
         track(el.getAttribute('data-track'), p);
+        /* A click on a specific workshop is also reported as the workshop being selected */
+        if (el.getAttribute('data-track') === 'discovery_workshop_click' && p.package && p.package !== 'all') track('workshop_selected', p);
       });
 
       /* Map: first interaction, then each intent state that is opened */
@@ -1402,5 +1441,6 @@
   </script>
 
   <script src="/search.js" defer></script>
+  <script src="/currency.js" defer></script>
 </body>
 </html>
