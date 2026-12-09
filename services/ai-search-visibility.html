@@ -6,7 +6,7 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Search Visibility: SEO, AEO &amp; GEO | XL Marketing</title>
+  <title>AI Search Visibility &amp; Discovery Strategy | XL Marketing</title>
   <meta name="description" content="AI search visibility is whether AI systems like ChatGPT, Perplexity and Gemini accurately represent, cite and recommend your business, not just rank it." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://xluxemarketing.com/services/ai-search-visibility" />
@@ -118,6 +118,22 @@
     .direct-answer p { font-family: 'Playfair Display', Georgia, serif; font-size: 18px; line-height: 1.7; color: var(--ink); }
     .direct-answer strong { color: var(--forest); font-family: 'Inter', sans-serif; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-bottom: 8px; }
 
+    .svc-support { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: clamp(19px, 2.4vw, 23px); line-height: 1.45; color: var(--forest-mid, var(--forest)); margin: 6px 0 18px; max-width: 640px; }
+    .svc-intro p { font-size: 16px; line-height: 1.7; color: var(--ink); max-width: 640px; margin-bottom: 12px; }
+    .svc-intro p.svc-base { font-weight: 700; color: var(--forest); margin-bottom: 18px; }
+    .ws-preview { margin: 8px 0 0; }
+    .ws-preview-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 6px; }
+    @media (max-width: 720px) { .ws-preview-grid { grid-template-columns: 1fr; } }
+    .ws-preview-item { background: var(--grey); border: 0.5px solid var(--border-mid); border-top: 3px solid var(--mustard); padding: 16px 18px; }
+    .ws-preview-item h3 { font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 800; color: var(--forest); margin-bottom: 2px; }
+    .ws-preview-item .ws-price { font-family: 'Inter', sans-serif; font-weight: 800; font-size: 22px; color: var(--ink); }
+    .ws-preview-item .ws-time { font-size: 12.5px; color: var(--muted); margin-bottom: 6px; }
+    .ws-preview-item p { font-size: 13.5px; line-height: 1.55; color: var(--ink); }
+    .ws-preview-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 14px; }
+    .agency-block { border: 1px solid var(--border-mid); border-left: 3px solid var(--mustard); background: var(--grey); padding: 28px 28px 26px; }
+    .agency-block h2 { margin-bottom: 14px; }
+    .agency-block p { font-size: 16px; line-height: 1.7; color: var(--ink); max-width: 680px; margin-bottom: 12px; }
+    .agency-block p.agency-line { font-family: 'Playfair Display', Georgia, serif; font-style: italic; color: var(--forest); }
     .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 24px 0 8px; }
 
     .btn { display: inline-flex; align-items: center; gap: 8px; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 0.01em; padding: 13px 28px; border-radius: 999px; white-space: nowrap; cursor: pointer; transition: opacity 0.15s, transform 0.1s, background 0.15s; border: none; text-decoration: none; }
@@ -254,7 +270,7 @@
         "description": "AI search visibility is whether a business is accurately represented, cited and recommended by AI systems such as ChatGPT, Perplexity and Gemini, in addition to ranking in traditional search results.",
         "image": "https://xluxemarketing.com/images/service-ai-search-visibility-hero.jpg",
         "provider": { "@type": "Organization", "@id": "https://xluxemarketing.com/#organization", "name": "XL Marketing Services" },
-        "areaServed": ["United Arab Emirates", "South Africa", "United Kingdom"],
+        "areaServed": ["United Arab Emirates", "South Africa", "United Kingdom", { "@type": "Place", "name": "Worldwide" }],
         "url": "https://xluxemarketing.com/services/ai-search-visibility"
       },
       {
@@ -375,13 +391,20 @@
       <div class="hero-banner-grid">
         <div class="hero-banner-text">
           <div class="svc-eyebrow"><span class="num-badge">5</span>Service 05 of 06</div>
-          <h1>AI Search Visibility: SEO, AEO &amp; GEO Strategy and Implementation</h1>
+          <h1>AI Search Visibility &amp; Discovery Strategy</h1>
+          <p class="svc-support">Being mentioned by AI is one thing. Being considered by your next customer is another.</p>
+          <div class="svc-intro">
+            <p>As buyers use ChatGPT, Gemini, Perplexity and Google&rsquo;s AI-powered search experiences to explore and compare businesses, visibility becomes part of a much bigger commercial question: what makes your business relevant, credible and worth choosing?</p>
+            <p>XL Marketing Services connects buyer intent, brand positioning, SEO and AI discovery to help you understand where opportunities may be lost, what needs to change and where your marketing investment can make a meaningful difference.</p>
+            <p>From strategic diagnostics and practical workshops to implementation and ongoing measurement, we help businesses become easier to understand, find and choose.</p>
+            <p class="svc-base">Based in Dubai. Working with businesses internationally.</p>
+          </div>
           <div class="direct-answer">
             <p><strong>Direct answer</strong>AI search visibility is whether a business is accurately represented, cited and recommended by AI systems such as ChatGPT, Perplexity and Gemini, in addition to ranking in traditional search results. XL Marketing helps organisations structure their content and evidence so that both humans and machines can find clarity in what they read.</p>
           </div>
           <div class="cta-row">
-            <a href="/contact?service=AI%20Search%20Visibility" class="btn btn-gold">Discuss your AI visibility gap</a>
-            <a href="/diagnostics/ai-visibility" class="btn btn-ghost">Take the AI Discovery Readiness Assessment</a>
+            <a href="/discovery-to-decision#workshops" class="btn btn-gold" data-track="discovery_workshop_click" data-pkg="all" data-loc="asv-hero">Explore the AI Strategy Workshops</a>
+            <a href="/contact?service=AI%20Search%20Visibility" class="btn btn-ghost">Discuss Your AI Visibility Priorities</a>
           </div>
         </div>
         <div class="hero-banner-photo">
@@ -390,6 +413,36 @@
           <img class="hero-photo-img" src="../images/service-ai-search-visibility-hero.jpg" width="630" height="630" alt="An illustration of a crystalline structure radiating evidence and citations outward, with a person examining the connections." loading="eager" decoding="async">
         </div>
       </div>
+    </div>
+
+    <div class="section ws-preview" id="workshop-preview">
+      <div class="section-label">Strategy workshops</div>
+      <h2>A focused starting point for your AI discovery strategy</h2>
+      <div class="ws-preview-grid">
+        <div class="ws-preview-item">
+          <h3>Discovery Starter</h3>
+          <div class="ws-price" data-fx>$200</div>
+          <div class="ws-time">90 minutes</div>
+          <p>Understand your visibility gaps and establish your first practical action plan.</p>
+        </div>
+        <div class="ws-preview-item">
+          <h3>Positioning Lab</h3>
+          <div class="ws-price" data-fx>$497</div>
+          <div class="ws-time">3 hours</div>
+          <p>Clarify how customers and AI systems understand your business and build a positioning-led strategy.</p>
+        </div>
+        <div class="ws-preview-item">
+          <h3>Strategy Intensive</h3>
+          <div class="ws-price" data-fx>$950</div>
+          <div class="ws-time">Full-day workshop</div>
+          <p>Connect all six diagnostic levers into a practical 12-week strategy.</p>
+        </div>
+      </div>
+      <div class="ws-preview-actions">
+        <a href="/discovery-to-decision#workshop-comparison" class="btn btn-ghost" data-track="discovery_workshop_click" data-pkg="all" data-loc="asv-preview">Compare the workshops &rarr;</a>
+        <span data-fx-selector></span>
+      </div>
+      <p class="fx-note" data-fx-note>Prices are in US dollars. Your billing currency, any applicable taxes and the final fee are confirmed in your proposal.</p>
     </div>
 
     <div class="section">
@@ -482,9 +535,22 @@
     <div class="section">
       <div class="section-label">Fixed-scope option</div>
       <h2>The AI Visibility &amp; Authority Content Sprint</h2>
-      <p style="font-family:'Playfair Display',Georgia,serif;font-size:16px;line-height:1.7;color:var(--ink);margin-bottom:16px;">Know your subject but not showing up for it? This Sprint answers one question in two to four weeks, from $8,500: which question should this brand become the credible answer to, and what evidence, expertise and structure will earn it that position?</p>
+      <p data-fx style="font-family:'Playfair Display',Georgia,serif;font-size:16px;line-height:1.7;color:var(--ink);margin-bottom:16px;">Know your subject but not showing up for it? This Sprint answers one question in two to four weeks, from $8,500: which question should this brand become the credible answer to, and what evidence, expertise and structure will earn it that position?</p>
       <div class="cta-row">
         <a href="/working-with-us#sprint-02" class="btn btn-ghost">See Sprint scope and pricing &rarr;</a>
+      </div>
+    </div>
+
+    <div class="section" id="agency-partnership">
+      <div class="agency-block">
+        <div class="section-label">For agencies</div>
+        <h2>Your clients are asking about AI visibility. How will your agency respond?</h2>
+        <p>Extend your agency&rsquo;s strategic capabilities with white-label AI discovery research, buyer-intent mapping, positioning strategy and commercially grounded implementation plans.</p>
+        <p>We work alongside your creative, digital, SEO and client service teams, bringing senior client-side expertise to the decisions that shape the work.</p>
+        <p class="agency-line">Your clients. Your relationships. Our complementary expertise.</p>
+        <div class="cta-row">
+          <a href="/contact?inquiry=agency-partnership#contact-form" class="btn btn-gold" data-track="agency_partnership_click" data-loc="asv-agency">Explore an Agency Partnership</a>
+        </div>
       </div>
     </div>
 
@@ -627,6 +693,18 @@
       }
     });
   </script>
+  <script>
+    /* Reports clicks on links marked data-track (sent only once consent has loaded gtag). */
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest ? e.target.closest('[data-track]') : null;
+      if (!el || !window.XLTrack) return;
+      var p = {};
+      if (el.getAttribute('data-pkg')) p.package = el.getAttribute('data-pkg');
+      if (el.getAttribute('data-loc')) p.location = el.getAttribute('data-loc');
+      window.XLTrack(el.getAttribute('data-track'), p);
+    });
+  </script>
   <script src="/search.js" defer></script>
+  <script src="/currency.js" defer></script>
 </body>
 </html>

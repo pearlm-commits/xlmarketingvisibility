@@ -607,7 +607,22 @@
         field.focus();
         field.setSelectionRange(field.value.length, field.value.length);
       }
-      if (service && !pkg) {
+      /* Agency partnership enquiries (from /services/ai-search-visibility): the form is framed for agencies. */
+      const agency = params.get('inquiry') === 'agency-partnership';
+      if (agency) {
+        document.getElementById('f-package').value = 'Agency partnership';
+        document.querySelector('[name="_subject"]').value = 'New agency partnership enquiry — XL Marketing Services website';
+        document.querySelector('[name="form_type"]').value = 'Agency partnership enquiry';
+        const note = document.getElementById('package-note');
+        note.innerHTML = '<strong>You are enquiring about an Agency Partnership.</strong> Tell us about your agency and the kind of AI discovery, positioning or buyer-intent work your clients are asking for. We reply within two working days.';
+        note.hidden = false;
+        const field = document.getElementById('f-challenge');
+        field.placeholder = 'What are your clients asking for, and where would complementary senior expertise help?';
+        field.value = 'Regarding: Agency partnership\n\n';
+        field.focus();
+        field.setSelectionRange(field.value.length, field.value.length);
+      }
+      if (service && !pkg && !agency) {
         const field = document.getElementById('f-challenge');
         field.value = 'Regarding: ' + service + '\n\n';
         field.focus();
@@ -668,8 +683,13 @@
                consent only). Kept separate from the click events. */
             const urlParams = new URLSearchParams(window.location.search);
             if (window.XLTrack) {
+              /* Specific commercial events (no names, emails or other personal details) */
+              const formType = formData.get('form_type') || '';
+              if (formType === 'Agency partnership enquiry') window.XLTrack('agency_partnership_enquiry', { location: 'contact_form' });
+              else if (formType === 'Workshop enquiry') window.XLTrack('workshop_enquiry_submitted', { package: (formData.get('package_interest') || '').split(' (')[0] });
+              else window.XLTrack('strategy_call_requested', { location: 'contact_form' });
               window.XLTrack('generate_lead', {
-                lead_type: formData.get('package_interest') ? 'workshop_enquiry' : 'contact_enquiry',
+                lead_type: formData.get('form_type') === 'Agency partnership enquiry' ? 'agency_partnership_enquiry' : (formData.get('package_interest') ? 'workshop_enquiry' : 'contact_enquiry'),
                 form_type: formData.get('form_type') || '',
                 service_interest: formData.get('package_interest') || urlParams.get('service') || '',
                 meeting_preference: formData.get('meeting_preference') || ''
@@ -714,5 +734,6 @@
     });
   </script>
   <script src="/search.js" defer></script>
+  <script src="/currency.js" defer></script>
 </body>
 </html>
