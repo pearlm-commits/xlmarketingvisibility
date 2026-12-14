@@ -453,11 +453,12 @@
     </div>
 
     <div class="form-card" id="contact-form-card">
-      <form name="strategy-call" method="POST" action="https://formspree.io/f/mlgkeyqp" id="contact-form">
-        <input type="hidden" name="_subject" value="New strategy call enquiry — XL Marketing Services website" />
-        <input type="hidden" name="_next" value="https://xluxemarketing.com/contact?submitted=true" />
-        <input type="hidden" name="_cc" value="hello@xluxemarketing.com,enquiries@xluxemarketing.com" />
+      <form name="strategy-call" method="POST" action="/contact?submitted=true" id="contact-form" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="subject" data-remove-prefix value="New strategy call enquiry — XL Marketing Services website" />
         <input type="hidden" name="form_type" value="Strategy call enquiry" />
+        <!-- Filled by the script below. Netlify only records fields that exist in this HTML. -->
+        <input type="hidden" name="source_summary" value="" />
+        <input type="hidden" name="link_source" value="" />
         <p class="honeypot"><label>Don't fill this out if you're human: <input name="bot-field" /></label></p>
 
         <input type="hidden" name="package_interest" id="f-package" value="" />
@@ -595,7 +596,7 @@
       if (pkg) {
         const label = pkg.name + ' (' + pkg.price + ', ' + pkg.detail + ')';
         document.getElementById('f-package').value = label;
-        document.querySelector('[name="_subject"]').value = 'New workshop enquiry: ' + pkg.name + ' — XL Marketing Services website';
+        document.querySelector('[name="subject"]').value = 'New workshop enquiry: ' + pkg.name + ' — XL Marketing Services website';
         document.querySelector('[name="form_type"]').value = 'Workshop enquiry';
         const note = document.getElementById('package-note');
         note.innerHTML = '<strong>You are enquiring about the ' + pkg.name + '</strong> (' + pkg.price + ', ' + pkg.detail + '). Tell us a little about your business first. We reply within two working days to confirm fit, scope and timing before the session.';
@@ -611,7 +612,7 @@
       const agency = params.get('inquiry') === 'agency-partnership';
       if (agency) {
         document.getElementById('f-package').value = 'Agency partnership';
-        document.querySelector('[name="_subject"]').value = 'New agency partnership enquiry — XL Marketing Services website';
+        document.querySelector('[name="subject"]').value = 'New agency partnership enquiry — XL Marketing Services website';
         document.querySelector('[name="form_type"]').value = 'Agency partnership enquiry';
         const note = document.getElementById('package-note');
         note.innerHTML = '<strong>You are enquiring about an Agency Partnership.</strong> Tell us about your agency and the kind of AI discovery, positioning or buyer-intent work your clients are asking for. We reply within two working days.';
@@ -637,7 +638,7 @@
       }
     })();
 
-    /* Submit to Formspree via fetch so the page doesn't leave xluxemarketing.com. */
+    /* Submit to Netlify Forms via fetch so the page doesn't leave xluxemarketing.com. */
     (function () {
       const form = document.getElementById('contact-form');
       form.addEventListener('submit', function (e) {
@@ -662,7 +663,7 @@
         if (attribution && attribution.first) {
           const summary = 'First visit: ' + describeTouch(attribution.first) +
             (attribution.last && attribution.last.ts !== attribution.first.ts ? ' | Latest source: ' + describeTouch(attribution.last) : '');
-          formData.append('source_summary', summary);
+          formData.set('source_summary', summary);
         }
 
         /* A showcase link names itself in the URL (source=sc_showcase). */
@@ -673,10 +674,13 @@
           formData.set('source_summary', (prior ? prior + ' | ' : '') + 'Enquiry link: ' + linkSource);
         }
 
-        fetch(form.action, {
+        /* Netlify Forms needs a URL-encoded body naming the form. */
+        formData.set('form-name', form.getAttribute('name'));
+
+        fetch('/', {
           method: 'POST',
-          body: formData,
-          headers: { 'Accept': 'application/json' }
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(formData).toString()
         }).then(function (response) {
           if (response.ok) {
             /* Completed submission, reported to GA4 as a lead (analytics
@@ -696,7 +700,7 @@
               });
             }
             /* Also add the enquiry to the CRM (Zoho Bigin). Best-effort: the
-               enquiry has already reached us through Formspree, so a CRM
+               enquiry has already reached us through Netlify Forms, so a CRM
                problem must never affect the visitor. */
             try {
               fetch('/.netlify/functions/crm-lead', {
@@ -709,7 +713,7 @@
             document.getElementById('success-banner').classList.add('show');
             document.getElementById('contact-form-card').style.display = 'none';
           } else {
-            throw new Error('Formspree error');
+            throw new Error('Form submission failed');
           }
         }).catch(function () {
           if (window.XLTrack) window.XLTrack('contact_form_error', { form_type: formData.get('form_type') || '' });

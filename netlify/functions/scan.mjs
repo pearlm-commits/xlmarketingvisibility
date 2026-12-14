@@ -81,7 +81,7 @@ class ScanError extends Error {
 }
 
 /* Only accept requests from this site's own pages (live domain, Netlify
-   previews, local dev). Same rule as subscribe.mjs / crm-lead.mjs. */
+   previews, local dev). Same rule as crm-lead.mjs. */
 function allowedOrigin(req) {
   const origin = req.headers.get('origin');
   if (!origin) return true;

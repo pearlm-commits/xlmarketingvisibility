@@ -2,8 +2,8 @@
    POST /.netlify/functions/crm-lead
    Adds a contact-form enquiry to Zoho Bigin as a Contact.
 
-   Called from /contact after the enquiry has been delivered by
-   Formspree. Formspree stays the source of truth for the email; this is
+   Called from /contact after the enquiry has been delivered to
+   Netlify Forms. Netlify Forms stays the source of truth; this is
    best-effort so a CRM problem never stops a visitor's enquiry.
 
    Set these in Netlify → Site configuration → Environment variables
@@ -191,7 +191,7 @@ export default async (req) => {
     const row = created.body && created.body.data && created.body.data[0];
 
     /* Already in the CRM (matched on a unique field such as email): that is
-       fine, the enquiry itself still reached the team through Formspree. */
+       fine, the enquiry itself still reached the team through Netlify Forms. */
     if (row && row.code === 'DUPLICATE_DATA') return json(200, { ok: true, duplicate: true });
 
     if (!created.ok || !row || row.code !== 'SUCCESS') {

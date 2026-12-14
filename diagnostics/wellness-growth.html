@@ -44,7 +44,7 @@
     email needed to see them — the diagnostic itself is the value
     exchange. A short, optional capture form appears AFTER the result
     ("Talk to us about your next step"): only submitting that form fires
-    the Sender subscribe + Formspree lead email. This matches the
+    the Netlify Forms lead email. This matches the
     brief's funnel requirement (3.4, items 5 and 7): capture details
     after the result, not before it.
 
@@ -53,11 +53,8 @@
     constraint — see DIMENSION_RECS. Track/stage produce short framing
     notes, not different question sets (see TRACK_FRAMING / STAGE_FRAMING).
 
-    Lead capture: the post-result form POSTs to
-    /.netlify/functions/subscribe (adds the visitor to Sender — token
-    stays server-side), same endpoint the other two diagnostics use,
-    tagged tool: 'wellness-growth'. Results + contact details are also
-    POSTed to Formspree (formspree.io/f/mlgkeyqp), same as the other two
+    Lead capture: the post-result form sends results + contact details to
+    Netlify Forms (form "diagnostic-report"), same as the other two
     diagnostics — only once the form is submitted, not on every result
     view.
 
@@ -424,6 +421,23 @@
 </head>
 
 <body>
+  <!-- Netlify Forms detects this at deploy time; diagnostics/send-report.js posts to it.
+       Keep it identical on all three diagnostic pages. -->
+  <form name="diagnostic-report" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input type="hidden" name="subject" data-remove-prefix />
+    <input name="bot-field" />
+    <input name="diagnostic" />
+    <input name="name" />
+    <input type="email" name="email" />
+    <input name="company" />
+    <input name="website" />
+    <input name="score" />
+    <input name="result" />
+    <textarea name="breakdown"></textarea>
+    <textarea name="priorities"></textarea>
+    <textarea name="details"></textarea>
+  </form>
+  <script src="/diagnostics/send-report.js"></script>
   <div class="page-wrap">
 
     <nav class="site-nav">
@@ -968,26 +982,18 @@
       const strongest = scores.find(s => s.id === state.results.strongestId);
       const constraint = scores.find(s => s.id === state.results.constraintId);
 
-      /* Add to Sender via Netlify serverless function (netlify/functions/subscribe.mjs) — key stays server-side */
-      fetch('/.netlify/functions/subscribe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...contact, tool: 'wellness-growth' })
-      }).catch(() => { /* Silently ignore — do not block the user */ });
-
-      /* Email the scored results via Formspree — same pattern as the other diagnostics */
-      fetch('https://formspree.io/f/mlgkeyqp', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          _subject: 'Wellness & Biohacking Growth Diagnostic report' + (contact.business ? ' · ' + contact.business : (contact.name ? ' · ' + contact.name : '')),
-          form_type: 'Wellness & Biohacking Growth Diagnostic',
-          client: contact,
-          strongest_area: strongest.name,
-          primary_constraint: constraint.name,
-          dimension_scores: scores.reduce((obj, s) => { obj[s.name] = s.score + '/9'; return obj; }, {})
-        })
-      }).catch(() => { /* Silently ignore — the result stays visible either way */ });
+      /* Email the scored results via Netlify Forms — same pattern as the other diagnostics */
+      XLSendReport({
+        subject:    'Wellness & Biohacking Growth Diagnostic report' + (contact.business ? ' · ' + contact.business : (contact.name ? ' · ' + contact.name : '')),
+        diagnostic: 'Wellness & Biohacking Growth Diagnostic',
+        name:       contact.name,
+        email:      contact.email,
+        company:    contact.business,
+        website:    contact.website,
+        result:     'Strongest area: ' + strongest.name + '. Primary constraint: ' + constraint.name,
+        breakdown:  XLReportLines(scores.reduce((obj, s) => { obj[s.name] = s.score; return obj; }, {}), ' / 9'),
+        details:    XLReportLines({ track: contact.track, stage: contact.stage })
+      });
 
       XLDiag.track('diagnostic_report_unlock', { diagnostic: PROGRESS_KEY });
       document.getElementById('capture-form-wrap').style.display = 'none';

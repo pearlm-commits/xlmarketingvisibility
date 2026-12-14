@@ -13,6 +13,8 @@ DahabiaIntel/
 
 # Reference documents not served by the site
 *.pdf
+# ...except the free guide offered on the AI visibility diagnostic
+!how-to-be-found-online-2026.pdf
 
 # Superseded duplicate
 ai-visibility-audit 2.html
