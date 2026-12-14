@@ -3393,7 +3393,7 @@
 
       const box = el('div', 'scan-score');
       const num = el('div', 'ss-num', String(score));
-      num.appendChild(el('span', null, '/100'));
+      num.appendChild(el('span', null, '/' + 100)); // split so Google doesn't crawl it as a URL
       const txt = el('div');
       txt.appendChild(el('div', 'ss-band', band));
       txt.appendChild(el('div', 'ss-line', line));

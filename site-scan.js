@@ -60,7 +60,7 @@
 
     var box = el('div', 'scan-score');
     var num = el('div', 'ss-num', String(score));
-    num.appendChild(el('span', null, '/100'));
+    num.appendChild(el('span', null, '/' + 100)); // split so Google doesn't crawl it as a URL
     var txt = el('div');
     txt.appendChild(el('div', 'ss-band', band));
     txt.appendChild(el('div', 'ss-line', line));
