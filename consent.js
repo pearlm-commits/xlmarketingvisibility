@@ -1,10 +1,11 @@
 /* XL Marketing Services — cookie/tracking consent banner + gated analytics loader.
-   Loads Google Analytics, Microsoft Clarity (heatmaps and session recordings),
+   Loads Google Tag Manager, Google Analytics, Microsoft Clarity (heatmaps and session recordings),
    Ahrefs Web Analytics and the Leadsy.ai visitor-ID pixel only after the visitor accepts, or
    immediately if they've already accepted previously.
    Respects the Global Privacy Control signal by treating it as a decline. */
 (function () {
   var GA_ID = 'G-SXKT6Z7P78';
+  var GTM_ID = 'GTM-N8TBLBR6';
   var CLARITY_ID = 'ysymrgwzlj';
   var LEADSY_PID = 'IXhkLX0Vq0SNEFvX';
   var LEADSY_VERSION = '062024';
@@ -132,6 +133,15 @@
     gtag('js', new Date());
     gtag('config', GA_ID);
     trackClicks();
+
+    /* Google Tag Manager: standard install, loaded only after consent like
+       everything else here. The <noscript> iframe from Google's snippet is
+       deliberately left out: it would load without consent. */
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    var gtm = document.createElement('script');
+    gtm.async = true;
+    gtm.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
+    document.head.appendChild(gtm);
 
     var ga = document.createElement('script');
     ga.async = true;
