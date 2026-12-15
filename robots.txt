@@ -1,8 +1,14 @@
 # XL Marketing Services — robots.txt
 # Everything on this site is meant to be found — by search engines and by AI
 # answer engines alike. No sections are blocked.
+#
+# Content-Signal (contentsignals.org) states how content may be used:
+#   search=yes    may be indexed and shown in search results
+#   ai-input=yes  may be used live to answer questions (AI search, citations)
+#   ai-train=no   may not be used to train or fine-tune AI models
 
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
 # Search / AI crawlers — explicitly allowed rather than left to default
